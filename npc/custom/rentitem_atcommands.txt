@@ -1,0 +1,83 @@
+-	script	rentitem_atcommands	-1,{
+OnInit:
+	bindatcmd "rentitem", strnpcinfo(3) + "::OnRentItem", 99, 99;
+	bindatcmd "rentitem2", strnpcinfo(3) + "::OnRentItem2", 99, 99;
+	end;
+
+OnRentItem:
+	if (.@atcmd_numparameters < 2 || .@atcmd_numparameters > 3) {
+		message strcharinfo(0), "Usage: @rentitem <item id/name> <seconds> [account_id]";
+		end;
+	}
+
+	.@item$ = .@atcmd_parameters$[0];
+	.@time = atoi(.@atcmd_parameters$[1]);
+	.@account_id = (.@atcmd_numparameters >= 3) ? atoi(.@atcmd_parameters$[2]) : 0;
+
+	if (.@time <= 0) {
+		message strcharinfo(0), "Rental time must be greater than 0 seconds.";
+		end;
+	}
+	if (.@atcmd_numparameters >= 3 && .@account_id <= 0) {
+		message strcharinfo(0), "Account ID must be greater than 0.";
+		end;
+	}
+
+	if (atoi(.@item$) > 0) {
+		.@item_id = atoi(.@item$);
+		if (.@account_id)
+			rentitem .@item_id, .@time, .@account_id;
+		else
+			rentitem .@item_id, .@time;
+	} else {
+		if (.@account_id)
+			rentitem .@item$, .@time, .@account_id;
+		else
+			rentitem .@item$, .@time;
+	}
+
+	message strcharinfo(0), "Rental item created.";
+	end;
+
+OnRentItem2:
+	if (.@atcmd_numparameters < 9 || .@atcmd_numparameters > 10) {
+		message strcharinfo(0), "Usage: @rentitem2 <item id/name> <seconds> <identify> <refine> <attribute> <card1> <card2> <card3> <card4> [account_id]";
+		end;
+	}
+
+	.@item$ = .@atcmd_parameters$[0];
+	.@time = atoi(.@atcmd_parameters$[1]);
+	.@identify = atoi(.@atcmd_parameters$[2]);
+	.@refine = atoi(.@atcmd_parameters$[3]);
+	.@attribute = atoi(.@atcmd_parameters$[4]);
+	.@card1 = atoi(.@atcmd_parameters$[5]);
+	.@card2 = atoi(.@atcmd_parameters$[6]);
+	.@card3 = atoi(.@atcmd_parameters$[7]);
+	.@card4 = atoi(.@atcmd_parameters$[8]);
+	.@account_id = (.@atcmd_numparameters >= 10) ? atoi(.@atcmd_parameters$[9]) : 0;
+
+	if (.@time <= 0) {
+		message strcharinfo(0), "Rental time must be greater than 0 seconds.";
+		end;
+	}
+	if (.@atcmd_numparameters >= 10 && .@account_id <= 0) {
+		message strcharinfo(0), "Account ID must be greater than 0.";
+		end;
+	}
+
+	if (atoi(.@item$) > 0) {
+		.@item_id = atoi(.@item$);
+		if (.@account_id)
+			rentitem2 .@item_id, .@time, .@identify, .@refine, .@attribute, .@card1, .@card2, .@card3, .@card4, .@account_id;
+		else
+			rentitem2 .@item_id, .@time, .@identify, .@refine, .@attribute, .@card1, .@card2, .@card3, .@card4;
+	} else {
+		if (.@account_id)
+			rentitem2 .@item$, .@time, .@identify, .@refine, .@attribute, .@card1, .@card2, .@card3, .@card4, .@account_id;
+		else
+			rentitem2 .@item$, .@time, .@identify, .@refine, .@attribute, .@card1, .@card2, .@card3, .@card4;
+	}
+
+	message strcharinfo(0), "Rental item created.";
+	end;
+}

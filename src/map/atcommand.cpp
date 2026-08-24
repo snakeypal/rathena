@@ -23,6 +23,7 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
+#include "autoattack.hpp"
 #include "battle.hpp"
 #include "buyingstore.hpp"
 #include "channel.hpp"
@@ -8119,6 +8120,10 @@ ACMD_FUNC(mobinfo)
 			base_exp += (base_exp * battle_config.vip_base_exp_increase) / 100;
 			job_exp += (job_exp * battle_config.vip_job_exp_increase) / 100;
 		}
+		if (sd->state.autoattack) {
+			base_exp = base_exp * battle_config.feature_autoattack_exp_ratio / 100;
+			job_exp = job_exp * battle_config.feature_autoattack_exp_ratio / 100;
+		}
 #ifdef RENEWAL_EXP
 		if( battle_config.atcommand_mobinfo_type ) {
 			int32 penalty = pc_level_penalty_mod( sd, PENALTY_EXP, mob );
@@ -8174,6 +8179,11 @@ ACMD_FUNC(mobinfo)
 					continue;
 
 				int32 droprate = mob_getdroprate( sd, mob, entry->rate, drop_modifier );
+
+				if (sd->state.autoattack && droprate > 1) {
+					droprate = droprate * battle_config.feature_autoattack_drop_ratio / 100;
+					droprate = max(droprate, 1);
+				}
 
 				sprintf(atcmd_output2, " - %s  %02.02f%%", item_db.create_item_link( id ).c_str(), (float)droprate / 100);
 				strcat(atcmd_output, atcmd_output2);
@@ -11483,6 +11493,24 @@ ACMD_FUNC(macrochecker){
 	return 0;
 }
 
+/*==========================================
+* @afk
+*------------------------------------------*/
+ACMD_FUNC(afk) {
+
+	nullpo_retr(-1, sd);
+
+	if (pc_isdead(sd)) {
+		clif_displaymessage(fd, "You cannot enter afk mode when dead.");
+		return -1;
+	}
+
+	sd->state.autotrade = 1;
+	clif_authfail_fd(fd, 15);
+
+	return 0;
+}
+
 #include <custom/atcommand.inc>
 
 /**
@@ -11813,6 +11841,7 @@ void atcommand_basecommands(void) {
 		ACMD_DEFR(roulette, ATCMD_NOCONSOLE|ATCMD_NOAUTOTRADE),
 		ACMD_DEF(setcard),
 		ACMD_DEF(macrochecker),
+		ACMD_DEF(afk),
 	};
 	AtCommandInfo* atcommand;
 	int32 i;

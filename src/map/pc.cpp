@@ -31,6 +31,7 @@
 
 #include "achievement.hpp"
 #include "atcommand.hpp" // get_atcommand_level()
+#include "autoattack.hpp"
 #include "battle.hpp" // battle_config
 #include "battleground.hpp"
 #include "buyingstore.hpp"  // struct s_buyingstore
@@ -835,6 +836,9 @@ void pc_setinvincibletimer(map_session_data& sd) {
 	t_tick val;
 	map_data* mapdata = map_getmapdata(sd.m);
 
+	if(sd.state.autoattack)
+       return;
+
 	if (mapdata != nullptr && mapdata->getMapFlag(MF_INVINCIBLE_TIME) > 0)
 		val = mapdata->getMapFlag(MF_INVINCIBLE_TIME);
 	else
@@ -1208,8 +1212,14 @@ void pc_inventory_rentals(map_session_data *sd)
 		if( sd->inventory.u.items_inventory[i].expire_time == 0 )
 			continue;
 		if( sd->inventory.u.items_inventory[i].expire_time <= time(nullptr) ) {
-			if (sd->inventory_data[i]->unequip_script)
-				run_script(sd->inventory_data[i]->unequip_script, 0, sd->id, fake_nd->id);
+			if (sd->inventory_data[i]->unequip_script) {
+				auto it = util::vector_get(AA_ITEMIDS, sd->inventory_data[i]->nameid);
+
+				if (it != AA_ITEMIDS.end())
+					status_change_end(sd, SC_AUTOATTACK);
+				else
+					run_script(sd->inventory_data[i]->unequip_script, 0, sd->id, fake_nd->id);
+			}
 			clif_rental_expired(sd, i, sd->inventory.u.items_inventory[i].nameid);
 			pc_delitem(sd, i, sd->inventory.u.items_inventory[i].amount, 0, 0, LOG_TYPE_OTHER);
 		} else {
@@ -2300,6 +2310,9 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 		clif_updatestatus(*sd, SP_JOBEXP);
 	}
 
+	// Autoattack load from SQL
+	aa_load(sd);
+
 	// Request all registries (auth is considered completed whence they arrive)
 	intif_request_registry(sd,7);
 	return true;
@@ -2511,6 +2524,9 @@ void pc_reg_received(map_session_data *sd)
 			clif_changeoption( sd );
 		}
 	}
+
+	//autoattack
+	sd->aa.duration_ = static_cast<int>(pc_readaccountreg(sd, add_str("#aa_duration")));
 
 	channel_autojoin(sd);
 }
@@ -5574,7 +5590,16 @@ bool pc_skill_plagiarism_reset(map_session_data &sd, uint8 type)
 		sd.status.skill[idx].lv = 0;
 		sd.status.skill[idx].flag = SKILL_FLAG_PERMANENT;
 		clif_deleteskill(sd, skill_id);
-		
+
+		if (!sd.aa.autoattackskills.empty()) {
+			sd.aa.autoattackskills.erase(
+				std::remove_if(sd.aa.autoattackskills.begin(), sd.aa.autoattackskills.end(), [skill_id](const s_autoattackskills& v) {
+					return v.skill_id == skill_id;
+					}),
+				sd.aa.autoattackskills.end()
+			);
+		}
+
 		if (type == 1) {
 			sd.cloneskill_idx = 0;
 			pc_setglobalreg(&sd, add_str(SKILL_VAR_PLAGIARISM), 0);
@@ -6557,9 +6582,11 @@ int32 pc_useitem(map_session_data *sd,int32 n)
 
 	run_script( script, 0, sd->id, fake_nd->id );
 
-	if( sd->st != nullptr ){
-		script_free_state( sd->st );
-		sd->st = nullptr;
+	if (sd->st != nullptr) {
+		if (sd->st->state == END) {
+			script_free_state(sd->st);
+			sd->st = nullptr;
+		}
 	}
 
 	// If an old script is present
@@ -7080,6 +7107,7 @@ enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y,
 			st->state = END;
 		}
 
+		aa_moblist_reset_mapchange(sd);
 		return SETPOS_OK;
 	}
 
@@ -7184,7 +7212,8 @@ enum e_setpos pc_setpos(map_session_data* sd, uint16 mapindex, int32 x, int32 y,
 		vending_update(*sd);
 	if (sd->state.buyingstore)
 		buyingstore_update(*sd);
-	
+
+	aa_moblist_reset_mapchange(sd);
 	return SETPOS_OK;
 }
 
@@ -9705,6 +9734,8 @@ void pc_damage(map_session_data *sd,block_list *src,uint32 hp, uint32 sp, uint32
 
 	if(battle_config.prevent_logout_trigger&PLT_DAMAGE)
 		sd->canlog_tick = gettick();
+
+	aa_priority_on_hit(sd, src);
 }
 
 TIMER_FUNC(pc_close_npc_timer){
@@ -9773,6 +9804,8 @@ int32 pc_dead(map_session_data *sd,block_list *src)
 	int32 i=0,k=0;
 	t_tick tick = gettick();
 	struct map_data *mapdata = map_getmapdata(sd->m);
+
+	aa_reset_ondead(sd);
 
 	// Activate Steel body if a super novice dies at 99+% exp [celest]
 	// Super Novices have no kill or die functions attached when saved by their angel

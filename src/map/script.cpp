@@ -32,6 +32,8 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
+#include "autoattack.hpp"
+#include "autoattack_script.hpp"
 #include "atcommand.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
@@ -5639,6 +5641,9 @@ BUILDIN_FUNC(warp)
 	x = script_getnum(st,3);
 	y = script_getnum(st,4);
 
+	if (sd->state.autoattack && strcmp(str, "Random") != 0)
+		return SCRIPT_CMD_SUCCESS;
+
 	if(strcmp(str,"Random")==0)
 		ret = pc_randomwarp(sd,CLR_TELEPORT,true);
 	else if(strcmp(str,"SavePoint")==0 || strcmp(str,"Save")==0)
@@ -5649,6 +5654,14 @@ BUILDIN_FUNC(warp)
 	if( ret ) {
 		ShowError("buildin_warp: moving player '%s' to \"%s\",%d,%d failed.\n", sd->status.name, str, x, y);
 		return SCRIPT_CMD_FAILURE;
+	}
+
+	if (sd->state.autoattack) {
+		aa_status_checkmapchange(sd);
+		if (sd->state.autotrade) {
+			pc_delinvincibletimer(sd);
+			clif_parse_LoadEndAck(0, sd);
+		}
 	}
 
 	return SCRIPT_CMD_SUCCESS;
@@ -6112,6 +6125,9 @@ BUILDIN_FUNC(jobchange)
 			return SCRIPT_CMD_SUCCESS;
 
 		pc_jobchange(sd, job, upper);
+
+		sd->aa.autoattackskills.clear();
+		sd->aa.autobuffskills.clear();
 	}
 
 	return SCRIPT_CMD_SUCCESS;
@@ -12930,6 +12946,8 @@ BUILDIN_FUNC(resetskill)
 	if (!script_charid2sd(2,sd))
 		return SCRIPT_CMD_FAILURE;
 	pc_resetskill(sd,1);
+	sd->aa.autoattackskills.clear();
+	sd->aa.autobuffskills.clear();
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -27794,6 +27812,283 @@ BUILDIN_FUNC(permission_add)
 	return SCRIPT_CMD_SUCCESS;
 }
 
+/// Returns infos on a skill.
+///
+/// aa_getskillinfostring(<id>,<skill id>)
+/// aa_getskillinfostring(<id>,"<skill name>")
+/// 0 = Description
+BUILDIN_FUNC(aa_getskillinfostring)
+{
+	int skill_id, id;
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	id = script_getnum(st, 2);
+	skill_id = (script_isstring(st, 3) ? skill_name2id(script_getstr(st, 3)) : script_getnum(st, 3));
+
+	switch (id) {
+	case 0: {
+		std::shared_ptr<s_skill_db> skill = skill_db.find(skill_id);
+		if (!skill)
+			return SCRIPT_CMD_SUCCESS;
+		script_pushstrcopy(st, skill->desc);
+		break;
+	}
+	}
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(autoattack_fromitem)
+{
+	map_session_data* sd;
+	t_tick max_duration = 86400;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	t_itemid item_id = script_getnum(st, 2);
+
+	return handleAutoattack_fromitem(sd, item_id, max_duration);
+}
+
+BUILDIN_FUNC(aa_getautoattackstring)
+{
+	int index = 0, extra_index = 0, id;
+	TBL_PC* sd;
+	std::ostringstream os_buf;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_FAILURE;
+
+	id = script_getnum(st, 2);
+	index = script_getnum(st, 3);
+	extra_index = script_getnum(st, 4);
+
+	switch (id) {
+	case 0:
+		handle_autoattack_heal(os_buf, index, extra_index, st, sd);
+		break;
+	case 1:
+		handle_autoattack_potions(os_buf, index, st, sd);
+		break;
+	case 2:
+		handle_autoattack_attack(os_buf, index, extra_index, st, sd);
+		break;
+	case 3:
+		handle_autoattack_buff(os_buf, index, extra_index, st, sd);
+		break;
+	case 4:
+		handle_autoattack_sitrest(os_buf, index, st, sd);
+		break;
+	case 5:
+		handle_autoattack_items(os_buf, index, st, sd);
+		break;
+	case 6:
+		handle_autoattack_teleport(os_buf, index, st, sd);
+		break;
+	case 7:
+		handle_autoattack_potions(os_buf, sd);
+		break;
+	case 8:
+		handle_autoattack_return_to_savepoint(os_buf, sd);
+		break;
+	case 9:
+		handle_autoattack_token_of_siegfried(os_buf, sd);
+		break;
+	case 10:
+		handle_autoattack_party_request(os_buf, sd);
+		break;
+	case 11:
+		handle_autoattack_priorize_loot_fight(os_buf, sd);
+		break;
+	case 12:
+		handle_autoattack_monsterselection(os_buf, index, extra_index, st, sd);
+		break;
+	case 13:
+		handle_autoattack_itempickup(os_buf, index, extra_index, st, sd);
+		break;
+	}
+
+	script_pushstrcopy(st, os_buf.str().c_str());
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(aa_getautoattackint)
+{
+	TBL_PC* sd;
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	int id = script_getnum(st, 2);
+	int num = 0;
+	std::shared_ptr<item_data> item_data;
+
+	switch (id) {
+	case 0:
+	case 2:
+	case 3:
+	case 4:
+	case 5:
+	case 6:
+	case 7:
+	case 8:
+	case 9:
+	case 10:
+	case 11:
+	case 12:
+	case 13:
+	case 14:
+	case 15:
+	case 16:
+	case 17:
+	case 18:
+		num = handleGetautoattackint(sd, id);
+		break;
+	case 1:
+		for (int i = 0; i < MAX_INVENTORY; ++i) {
+			item_data = item_db.find(sd->inventory.u.items_inventory[i].nameid);
+			if (!item_data)
+				break;
+			if (item_data->type == IT_HEALING)
+				++num;
+		}
+		break;
+	default:
+		num = 0;
+		break;
+	}
+
+	script_pushint(st, num);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(aa_setautoattack)
+{
+	TBL_PC* sd;
+	const char delim = ';';
+	std::vector<std::string> result;
+	std::string item, str;
+	int id = -1;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	str = script_getstr(st, 2);
+	std::stringstream ss(str);
+
+	while (std::getline(ss, item, delim))
+		result.push_back(item);
+
+	if (result.empty())
+		return SCRIPT_CMD_FAILURE;
+
+	id = std::stoi(result[0]);
+
+	switch (id) {
+	case 0:
+		handleAutoAttackHeal(result, sd);
+		break;
+	case 1:
+		handleAutoAttackPotion(result, sd);
+		break;
+	case 2:
+		handleAutoAttackSkills(result, sd);
+		break;
+	case 3:
+		handleAutoAttackBuffSkills(result, sd);
+		break;
+	case 4:
+		handleAutoAttackTeleportFlywing(result, sd);
+		break;
+	case 5:
+		handleAutoAttackItems(result, sd);
+		break;
+	case 6:
+		handleAutoAttackTeleportSkill(result, sd);
+		break;
+	case 7:
+		handleAutoAttackMeleeAttack(result, sd);
+		break;
+	case 8:
+		handleAutoAttackPotionState(result, sd);
+		break;
+	case 9:
+		handleAutoAttackReturnToSavepoint(result, sd);
+		break;
+	case 10:
+		handleAutoAttackResetConfig(sd);
+		break;
+	case 11:
+		handleAutoAttackTokenOfSiegfried(result, sd);
+		break;
+	case 12:
+		handleAutoAttackAcceptPartyRequest(result, sd);
+		break;
+	case 13:
+		handleAutoAttackPriorizeLootFight(result, sd);
+		break;
+	case 14:
+		handleAutoAttackSitRestHp(result, sd);
+		break;
+	case 15:
+		handleAutoAttackSitRestSp(result, sd);
+		break;
+	case 16:
+		handleAutoAttackTeleportMinHp(result, sd);
+		break;
+	case 17:
+		handleAutoAttackTeleportNoMobMeet(result, sd);
+		break;
+	case 18:
+		handleAutoAttackIgnoreAggressiveMonster(result, sd);
+		break;
+	case 19:
+		handleAutoAttackMonsterSelection(result, sd);
+		break;
+	case 20:
+		handleAutoAttackItemPickupConfiguration(result, sd);
+		break;
+	case 21:
+		handleAutoAttackItemPickupSelection(result, sd);
+		break;
+	case 22:
+		handleAutoAttackActionOnEnd(result, sd);
+		break;
+	case 23:
+		handleAutoAttackMonsterSurround(result, sd);
+		break;
+	}
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(aa_getstate)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	script_pushint(st, sd->state.autoattack);
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(aa_getdurationtype)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	script_pushint(st, battle_config.feature_autoattack_duration_type);
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
 BUILDIN_FUNC(mesitemicon){
 	std::shared_ptr<item_data> data;
 
@@ -28653,6 +28948,14 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF( mesitemicon, "v??" ),
 	BUILDIN_DEF(meshyperlink, "ss"),
 	BUILDIN_DEF(mesemotion,"i"),
+
+	BUILDIN_DEF(aa_getskillinfostring, "iv"),
+	BUILDIN_DEF(aa_setautoattack, "s"),
+	BUILDIN_DEF(autoattack_fromitem, "i"),
+	BUILDIN_DEF(aa_getautoattackstring, "i??"),
+	BUILDIN_DEF(aa_getautoattackint, "i?"),
+	BUILDIN_DEF(aa_getstate, ""),
+	BUILDIN_DEF(aa_getdurationtype, ""),
 
 #include <custom/script_def.inc>
 

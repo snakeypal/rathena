@@ -3731,8 +3731,19 @@ TIMER_FUNC(skill_timerskill){
 					if (unit_warp(src,-1,-1,-1,CLR_TELEPORT) == 0) {
 						int16 x,y;
 						map_search_freecell(src, 0, &x, &y, 1, 1, 0);
-						if (target != src && !status_isdead(*target))
+						if (target != src && !status_isdead(*target)) {
 							unit_warp(target, -1, x, y, CLR_TELEPORT);
+							map_session_data* tsd = nullptr;
+							if ((tsd = ((TBL_PC*)target)) && tsd->state.autoattack && tsd->state.autotrade) {
+								pc_delinvincibletimer(tsd);
+								clif_parse_LoadEndAck(0, tsd);
+							}
+						}
+						map_session_data* sd = nullptr;
+						if ((sd = ((TBL_PC*)src)) && sd->state.autoattack && sd->state.autotrade) {
+							pc_delinvincibletimer(sd);
+							clif_parse_LoadEndAck(0, sd);
+						}
 					}
 					break;
 				case BA_FROSTJOKER:

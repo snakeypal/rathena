@@ -18,6 +18,7 @@
 #include <common/utils.hpp>
 
 #include "atcommand.hpp"
+#include "autoattack.hpp"
 #include "battleground.hpp"
 #include "chrif.hpp"
 #include "clif.hpp"
@@ -406,8 +407,12 @@ TIMER_FUNC(battle_delay_damage_sub){
 			sd->state.hold_recalc = false;
 			status_calc_pc(sd, SCO_FORCE);
 		}
+
+		if (sd)
+			aa_pending_consume(sd, dat->target_id, dat->damage, tick);
 	}
 	ers_free(delay_damage_ers, dat);
+
 	return 0;
 }
 
@@ -483,8 +488,14 @@ int32 battle_delay_damage(t_tick tick, int32 amotion, block_list *src, block_lis
 	dat->isspdamage = isspdamage;
 	dat->is_norm_attacked = is_norm_attacked;
 
-	if( src->type == BL_PC )
+	if (src->type == BL_PC) {
 		((TBL_PC*)src)->delayed_damage++;
+
+		// après avoir déterminé la vraie échéance du timer
+		t_tick due = tick + amotion;       // c’est la date à laquelle le timer tirera
+		t_tick until = due + 50;           // petite marge (50 ms) pour l’ordre AA qui suit
+		aa_pending_add(src, target->id, damage, until);
+	}
 
 	add_timer(tick+amotion, battle_delay_damage_sub, 0, (intptr_t)dat);
 
@@ -8716,6 +8727,39 @@ static const struct _battle_data {
 	{ "feature.autotrade_head_direction",	&battle_config.feature_autotrade_head_direction,0,		-1,		2,				},
 	{ "feature.autotrade_sit",				&battle_config.feature_autotrade_sit,			1,		-1,		1,				},
 	{ "feature.autotrade_open_delay",		&battle_config.feature_autotrade_open_delay,	5000,	1000,	INT_MAX,		},
+	//autoattack
+	{ "feature.autoattack_autoheal",		&battle_config.feature_autoattack_autoheal,		1,		0,		1,				},
+	{ "feature.autoattack_autopotion",		&battle_config.feature_autoattack_autopotion,	1,		0,		1,				},
+	{ "feature.autoattack_sittorest",		&battle_config.feature_autoattack_sittorest,	1,		0,		1,				},
+	{ "feature.autoattack_attackskill",		&battle_config.feature_autoattack_attackskill,	1,		0,		1,				},
+	{ "feature.autoattack_buffskill",		&battle_config.feature_autoattack_buffskill,	1,		0,		1,				},
+	{ "feature.autoattack_buffitems",		&battle_config.feature_autoattack_buffitems,	1,		0,		1,				},
+	{ "feature.autoattack_teleport",		&battle_config.feature_autoattack_teleport,		1,		0,		1,				},
+	{ "feature.autoattack_teleport_mvp",	&battle_config.feature_autoattack_teleport_mvp,	1,		0,		1,				},
+	{ "feature.autoattack_pickup",			&battle_config.feature_autoattack_pickup,		1,		0,		1,				},
+	{ "feature.autoattack_prefixname",		&battle_config.feature_autoattack_prefixname,	1,		0,		1,				},
+	{ "feature.autoattack_hateffect",		&battle_config.feature_autoattack_hateffect,	1,		0,		1,				},
+	{ "feature.autoattack_pdetection",		&battle_config.feature_autoattack_pdetection,	15,     1,      30,      		},
+	{ "feature.autoattack_mselection",		&battle_config.feature_autoattack_mselection,	1,		0,		1,				},
+	{ "feature.autoattack_mdetection",		&battle_config.feature_autoattack_mdetection,	15,     1,      30,      		},
+	{ "feature.autoattack_pickup_delay",	&battle_config.feature_autoattack_pickup_delay,	500,   100,     INT_MAX,      	},
+	{ "feature.autoattack_move_min",		&battle_config.feature_autoattack_move_min,		7,      1,      20,      		},
+	{ "feature.autoattack_move_max",		&battle_config.feature_autoattack_move_max,		7,      1,      20,      		},
+	{ "feature.autoattack_movetype",		&battle_config.feature_autoattack_movetype,		0,		0,		2,				},
+	{ "feature.autoattack_askill_delay",	&battle_config.feature_autoattack_askill_delay,	500,	0,		INT_MAX,		},
+	{ "feature.autoattack_bskill_delay",	&battle_config.feature_autoattack_bskill_delay,	500,	0,		INT_MAX,		},
+	{ "feature.autoattack_drop_ratio",		&battle_config.feature_autoattack_drop_ratio,	100,	0,		INT_MAX,		},
+	{ "feature.autoattack_exp_ratio",		&battle_config.feature_autoattack_exp_ratio,	100,	0,		INT_MAX,		},
+	{ "feature.autoattack_allow_town",		&battle_config.feature_autoattack_allow_town,	1,		0,		1,				},
+	{ "feature.autoattack_allow_pvp",		&battle_config.feature_autoattack_allow_pvp,	1,		0,		1,				},
+	{ "feature.autoattack_allow_gvg",		&battle_config.feature_autoattack_allow_gvg,	1,		0,		1,				},
+	{ "feature.autoattack_allow_bg",		&battle_config.feature_autoattack_allow_bg,		1,		0,		1,				},
+	{ "feature.autoattack_duration_type",	&battle_config.feature_autoattack_duration_type,0,		0,		1,				},
+	{ "feature.autoattack_timer",			&battle_config.feature_autoattack_timer,		250,	25,		INT_MAX,		},
+	{ "feature.autoattack_iplimit",			&battle_config.feature_autoattack_iplimit,		0,		0,		INT_MAX,		},
+	{ "feature.autoattack_gepardlimit",		&battle_config.feature_autoattack_gepardlimit,	0,		0,		INT_MAX,		},
+	{ "feature.autoattack_mobdead_delay",	&battle_config.feature_autoattack_mobdead_delay,1000,	25,		INT_MAX,		},
+	//others
 	{ "disp_servervip_msg",					&battle_config.disp_servervip_msg,				0,		0,		1,				},
 	{ "warg_can_falcon",                    &battle_config.warg_can_falcon,                 0,      0,      1,              },
 	{ "path_blown_halt",                    &battle_config.path_blown_halt,                 1,      0,      1,              },

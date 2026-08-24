@@ -5449,6 +5449,21 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 
 	npc_event_do_oninit();	// Init npcs (OnInit)
 
+	if(battle_config.feature_autoattack_move_min > battle_config.feature_autoattack_move_max){
+		ShowError("feature_autoattack_move_min > feature_autoattack_move_max, forcing to 1 \n");
+		battle_config.feature_autoattack_move_min = 1;
+	}
+
+	if(battle_config.area_size < battle_config.feature_autoattack_mdetection){
+		ShowError("client.conf : area size %d is lower than feature.conf : feature_autoattack_mdetection %d, forcing mdetection to area size value \n", battle_config.area_size, battle_config.feature_autoattack_mdetection);
+		battle_config.feature_autoattack_mdetection = battle_config.area_size;
+	}
+
+	if(battle_config.area_size < battle_config.feature_autoattack_pdetection){
+		ShowError("client.conf : area size %d is lower than feature.conf : feature_autoattack_pdetection %d, forcing pdetection to area size value \n", battle_config.area_size, battle_config.feature_autoattack_pdetection);
+		battle_config.feature_autoattack_pdetection = battle_config.area_size;
+	}
+
 	if (battle_config.pk_mode)
 		ShowNotice("Server is running on '" CL_WHITE "PK Mode" CL_RESET "'.\n");
 

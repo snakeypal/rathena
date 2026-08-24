@@ -19,6 +19,7 @@
 #include <common/utilities.hpp>
 #include <common/utils.hpp>
 
+#include "autoattack.hpp"
 #include "battle.hpp"
 #include "chat.hpp"
 #include "clif.hpp"
@@ -29,6 +30,7 @@
 #include "log.hpp"
 #include "log.hpp"
 #include "map.hpp"
+#include "mapreg.hpp"
 #include "mob.hpp"
 #include "navi.hpp"
 #include "pc.hpp"
@@ -1936,7 +1938,16 @@ int32 npc_touch_areanpc(map_session_data* sd, int16 m, int16 x, int16 y, npc_dat
 			sd->count_rewarp = 0;
 			break;
 		}
+		if (sd->state.autoattack && sd->mapindex != nd->u.warp.mapindex)
+			return 2;
 		pc_setpos(sd, nd->u.warp.mapindex, nd->u.warp.x, nd->u.warp.y, CLR_OUTSIGHT);
+		if (sd->state.autoattack) {
+			aa_status_checkmapchange(sd);
+			if (sd->state.autotrade) {
+				pc_delinvincibletimer(sd);
+				clif_parse_LoadEndAck(0, sd);
+			}
+		}
 		return 2;
 	case NPCTYPE_SCRIPT:
 		// warp type sorted first, no need to check if they override any other OnTouch areas.
@@ -5097,6 +5108,7 @@ int32 npc_do_atcmd_event(map_session_data* sd, const char* command, const char* 
 	struct script_state *st;
 	int32 i = 0, j = 0, k = 0;
 	char *temp;
+	int32 l = 0;
 
 	nullpo_ret(sd);
 
@@ -5106,7 +5118,19 @@ int32 npc_do_atcmd_event(map_session_data* sd, const char* command, const char* 
 	}
 
 	if( sd->npc_id != 0 ) { // Enqueue the event trigger.
-		int32 l;
+		bool dedup = (strncmp(eventname, "bot_at::", 8) == 0);
+
+		if (dedup) {
+			for (int32 l = 0; l < MAX_EVENTQUEUE; ++l) {
+				if (sd->eventqueue[l][0] == '\0')
+					continue;
+				if (strncmp(sd->eventqueue[l], eventname, EVENT_NAME_LENGTH) == 0) {
+					//ShowDebug("npc_event: '%s' already queued, skip\n", eventname);
+					return 0;
+				}
+			}
+		}
+
 		ARR_FIND( 0, MAX_EVENTQUEUE, l, sd->eventqueue[l][0] == '\0' );
 		if( l < MAX_EVENTQUEUE ) {
 			safestrncpy(sd->eventqueue[l],eventname,EVENT_NAME_LENGTH); //Event enqueued.
@@ -5210,6 +5234,67 @@ void npc_parse_mob2(struct spawn_data* mob)
 			if (mob->ys > 1)
 				md->centerY = rnd_value(mob->y - mob->ys + 1, mob->y + mob->ys - 1);
 		}
+
+		/* Index on mapreg $ + mob_id + mapindex
+		 * 0 = state
+		 * 1 = pos_x
+		 * 2 = pos_y
+		 * 3 = timer
+		 * 4 = killerid
+		 */
+		if (md->state.boss) {
+			std::string mapregname = "$" + std::to_string(md->db->id) + "_" + std::to_string(md->m);
+
+			if (mapreg_readreg(reference_uid(add_str(mapregname.c_str()), 0)) == 1) {
+				long int timer = static_cast<long int>(mapreg_readreg(reference_uid(add_str(mapregname.c_str()), 3)));
+				long int now = static_cast<long int>(time(nullptr));
+
+				long int difftime = mob->delay1;
+				if (mob->delay2)
+					difftime += rnd() % mob->delay2;
+
+				difftime = now - timer - (difftime / 1000);
+
+				if (difftime < 0) {
+					if (battle_config.mvp_tomb_enabled && map_getmapflag(md->m, MF_NOTOMB) != 1) {
+						std::string mapregnamestr = mapregname + "$";
+						int old_pos_x = md->x;
+						int old_pos_y = md->y;
+						md->x = static_cast<int16>(mapreg_readreg(reference_uid(add_str(mapregname.c_str()), 1)));
+						md->y = static_cast<int16>(mapreg_readreg(reference_uid(add_str(mapregname.c_str()), 2)));
+						char* killerid = mapreg_readregstr(reference_uid(add_str(mapregnamestr.c_str()), 4));
+						mvptomb_create(md, killerid, timer);
+						md->x = old_pos_x;
+						md->y = old_pos_y;
+					}
+
+					difftime = abs(difftime) * 1000;
+
+					std::shared_ptr<s_mob_db> db = mob_db.find(md->db->id);
+
+					if (status_has_mode(&db->status, MD_STATUSIMMUNE)) {
+						if (battle_config.boss_spawn_delay != 100)
+							difftime = difftime / 100 * battle_config.boss_spawn_delay;
+					} else if (status_has_mode(&db->status, MD_IGNOREMELEE | MD_IGNOREMAGIC | MD_IGNORERANGED | MD_IGNOREMISC)) {
+						if (battle_config.plant_spawn_delay != 100)
+							difftime = difftime / 100 * battle_config.plant_spawn_delay;
+					} else if (battle_config.mob_spawn_delay != 100) {
+						difftime = difftime / 100 * battle_config.mob_spawn_delay;
+					}
+
+					if (difftime < 5000)
+						difftime = 5000;
+
+					if (md->spawn_timer != INVALID_TIMER)
+						delete_timer(md->spawn_timer, mob_delayspawn);
+
+					md->spawn->active++;
+					md->spawn_timer = add_timer(gettick() + difftime, mob_delayspawn, md->id, 0);
+					continue;
+				}
+			}
+		}
+
 		md->spawn->active++;
 		mob_spawn(md);
 	}

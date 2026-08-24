@@ -19,6 +19,7 @@
 #include <common/utilities.hpp>
 #include <common/utils.hpp>
 
+#include "autoattack.hpp"
 #include "battle.hpp"
 #include "battleground.hpp"
 #include "clif.hpp"
@@ -1784,6 +1785,7 @@ int32 status_damage(block_list *src,block_list *target,int64 dhp, int64 dsp, int
 		}
 
 		npc_script_event( *sd, NPCE_DIE );
+		aa_token_respawn(sd, flag);
 	}
 
 	return (int32)(hp+sp+ap);
@@ -10832,6 +10834,14 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 			tick = INFINITE_TICK;
 			break;
 
+		case SC_AUTOATTACK:
+			tick_time = battle_config.feature_autoattack_timer;
+			val4 = tick / tick_time;
+			if (sd && !aa_changestate_autoattack(sd, 1))
+				return 0;
+
+			break;
+
 		case SC_KEEPING:
 		case SC_BARRIER:
 			if (unit_data* ud = unit_bl2ud(bl); ud != nullptr) {
@@ -13517,6 +13527,9 @@ int32 status_change_end( block_list* bl, enum sc_type type, int32 tid ){
 	status_data* status = status_get_status_data(*bl);
 
 	switch(type) {
+		case SC_AUTOATTACK:
+			aa_changestate_autoattack(sd, 2);
+			break;
 		case SC_KEEPING:
 		case SC_BARRIER:
 			if (unit_data* ud = unit_bl2ud(bl); ud != nullptr) {
@@ -14168,6 +14181,16 @@ TIMER_FUNC(status_change_timer){
 	FreeBlockLock freeLock(false);
 
 	switch(type) {
+	case SC_AUTOATTACK:
+		if (aa_status(sd)) {
+			if (sce->val4 != INFINITE_TICK && --(sce->val4) <= 0) {
+				return 0;
+				break; // Duration ended.
+			}
+			sce->timer = add_timer(battle_config.feature_autoattack_timer + tick, status_change_timer, bl->id, data);
+		}
+		return 0;
+		break;
 	case SC_MAXIMIZEPOWER:
 	case SC_CLOAKING:
 		if(!status_damage(nullptr, bl, 0, 1, 0, 3, 0))

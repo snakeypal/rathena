@@ -31402,13 +31402,13 @@ Body:
     Script: |
       getitem 14598,10;
   - Id: 14316
-    AegisName: July7_Scroll
-    Name: July7 Scroll
+    AegisName: Autoattack_Device
+    Name: Autoattack Device
     Type: Usable
-    Buy: 20
-    Weight: 10
     Flags:
-      Container: true
+      NoConsume: true
+    Buy: 20
+    Weight: 0
     Trade:
       NoDrop: true
       NoTrade: true
@@ -31418,15 +31418,15 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
-      getgroupitem(IG_July7_Scroll);
+      callfunc "F_autoattacktoggle";
+    UnEquipScript: |
+      sc_end SC_AUTOATTACK;
   - Id: 14317
-    AegisName: Bacsojin_Scroll
-    Name: Bacsojin Scroll
+    AegisName: Autoattack_Pack
+    Name: Autoattack Pack
     Type: Usable
     Buy: 20
-    Weight: 10
-    Flags:
-      Container: true
+    Weight: 0
     Trade:
       NoDrop: true
       NoTrade: true
@@ -31436,7 +31436,7 @@ Body:
       NoMail: true
       NoAuction: true
     Script: |
-      getgroupitem(IG_Bacsojin_Scroll);
+      rentitem 14316,604800;
   - Id: 14318
     AegisName: Radio_Antenna_Box
     Name: Antenna Box

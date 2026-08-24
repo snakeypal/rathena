@@ -24,6 +24,7 @@
 #include <common/utils.hpp>
 
 #include "achievement.hpp"
+#include "autoattack.hpp"
 #include "battle.hpp"
 #include "clif.hpp"
 #include "elemental.hpp"
@@ -33,6 +34,7 @@
 #include "itemdb.hpp"
 #include "log.hpp"
 #include "map.hpp"
+#include "mapreg.hpp"
 #include "mercenary.hpp"
 #include "npc.hpp"
 #include "party.hpp"
@@ -1220,6 +1222,12 @@ int32 mob_spawn (mob_data *md)
 		clif_spawn(md);
 	skill_unit_move(md,tick,1);
 	mobskill_use(md, tick, MSC_SPAWN);
+
+	if (md->spawn && md->spawn->state.boss) {
+		std::string mapregname = "$" + std::to_string(md->mob_id) + "_" + std::to_string(md->m);
+		mapreg_setreg(reference_uid(add_str(mapregname.c_str()), 0), 2);
+	}
+
 	return 0;
 }
 
@@ -1322,6 +1330,8 @@ static int32 mob_ai_sub_hard_activesearch(block_list *bl,va_list ap)
 	md=va_arg(ap,mob_data *);
 	target= va_arg(ap,block_list**);
 	mode= static_cast<enum e_mode>(va_arg(ap, int32));
+
+	aa_mob_ai_search_mvpcheck(bl, md);
 
 	//If can't seek yet, not an enemy, or you can't attack it, skip.
 	if ((*target) == bl || !status_check_skilluse(md, bl, 0, 0))
@@ -2955,6 +2965,8 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 		first_sd = sd;
 	}
 
+	aa_pending_flush_map_for_target(md);
+
 	if( md->guardian_data && md->guardian_data->number >= 0 && md->guardian_data->number < MAX_GUARDIANS )
 		guild_castledatasave(md->guardian_data->castle->castle_id, CD_ENABLED_GUARDIAN00 + md->guardian_data->number,0);
 
@@ -3177,6 +3189,11 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 			if ((base_exp > 0 || job_exp > 0) && entry.flag == MDLF_HOMUN && homkillonly && battle_config.hom_idle_no_share && pc_isidle_hom(tmpsd[i]))
 				base_exp = job_exp = 0;
 
+			if (sd && sd->state.autoattack) {
+				base_exp = base_exp * battle_config.feature_autoattack_exp_ratio / 100;
+				job_exp = job_exp * battle_config.feature_autoattack_exp_ratio / 100;
+			}
+
 			if ( ( temp = tmpsd[i]->status.party_id)>0 ) {
 				int32 j;
 				for( j = 0; j < pnum && pt[j].id != temp; j++ ); //Locate party.
@@ -3289,6 +3306,11 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 						//it's positive, then it goes as it is
 						drop_rate = it.rate;
 
+					if (sd && sd->state.autoattack && drop_rate > 1) {
+						drop_rate = drop_rate * battle_config.feature_autoattack_drop_ratio / 100;
+						drop_rate = max(drop_rate, 1);
+					}
+
 					if (rnd()%10000 >= drop_rate)
 						continue;
 
@@ -3330,6 +3352,11 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				continue;
 
 			drop_rate = mob_getdroprate(src, md->db, entry->rate, drop_modifier, md);
+
+			if (sd && sd->state.autoattack && drop_rate > 1) {
+				drop_rate = drop_rate * battle_config.feature_autoattack_drop_ratio / 100;
+				drop_rate = max(drop_rate, 1);
+			}
 
 			// attempt to drop the item
 			if (rnd() % 10000 >= drop_rate)
@@ -3647,6 +3674,18 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 	// MvP tomb [GreenBox]
 	if (battle_config.mvp_tomb_enabled && md->spawn->state.boss && map_getmapflag(md->m, MF_NOTOMB) != 1)
 		mvptomb_create(md, mvp_sd != nullptr ? mvp_sd->status.name : (first_sd != nullptr ? first_sd->status.name : nullptr), time(nullptr));
+
+	if (md->spawn->state.boss) {
+		std::string mapregname = "$" + std::to_string(md->db->id) + "_" + std::to_string(md->m);
+		std::string mapregnamestr = mapregname + "$";
+		const char* killer_name = mvp_sd != nullptr ? mvp_sd->status.name : (first_sd != nullptr ? first_sd->status.name : nullptr);
+
+		mapreg_setreg(reference_uid(add_str(mapregname.c_str()), 0), 1);
+		mapreg_setreg(reference_uid(add_str(mapregname.c_str()), 1), md->x);
+		mapreg_setreg(reference_uid(add_str(mapregname.c_str()), 2), md->y);
+		mapreg_setreg(reference_uid(add_str(mapregname.c_str()), 3), time(nullptr));
+		mapreg_setregstr(reference_uid(add_str(mapregnamestr.c_str()), 4), killer_name);
+	}
 
 	if( !rebirth )
 		mob_setdelayspawn(md); //Set respawning.
