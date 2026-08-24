@@ -125,9 +125,9 @@ void aa_load(map_session_data* sd) {
 	int type;
 	t_tick tick = gettick();
 
-	sd->aa.support_mode = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_mode")));
-	sd->aa.support_follow = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_follow")));
-	sd->aa.support_target_char_id = static_cast<int>(pc_readaccountreg(sd, add_str("#aa_support_target")));
+	sd->aa.support_mode = false;
+	sd->aa.support_follow = true;
+	sd->aa.support_target_char_id = 0;
 
 	// aa_common_config
 	if (Sql_Query(mmysql_handle,

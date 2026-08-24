@@ -2527,6 +2527,9 @@ void pc_reg_received(map_session_data *sd)
 
 	//autoattack
 	sd->aa.duration_ = static_cast<int>(pc_readaccountreg(sd, add_str("#aa_duration")));
+	sd->aa.support_mode = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_mode")));
+	sd->aa.support_follow = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_follow")));
+	sd->aa.support_target_char_id = static_cast<int>(pc_readaccountreg(sd, add_str("#aa_support_target")));
 
 	channel_autojoin(sd);
 }
