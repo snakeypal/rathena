@@ -1,5 +1,8 @@
 #include "autoattack_script.hpp"
 #include "battle.hpp"
+#include "clif.hpp"
+#include "map.hpp"
+#include "party.hpp"
 #include "script.hpp"
 
 #include <common/db.hpp>
@@ -12,6 +15,77 @@
 #include <sstream>
 #include <string>
 #include <vector>
+
+static bool aa_script_support_allowed_job(map_session_data* sd) {
+	if (!sd)
+		return false;
+
+	if ((sd->class_ & MAPID_SECONDMASK) == MAPID_NOVICE)
+		return false;
+
+	return (sd->class_ & MAPID_FIRSTMASK) == MAPID_ACOLYTE;
+}
+
+bool handleAutoSupportTarget(map_session_data* sd, const char* name, bool follow) {
+	if (!sd || !name || !*name)
+		return false;
+
+	if (!aa_script_support_allowed_job(sd)) {
+		clif_displaymessage(sd->fd, "Support mode is only available to Acolyte/Priest/High Priest classes.");
+		return false;
+	}
+
+	map_session_data* target = map_nick2sd(name, true);
+
+	if (!target) {
+		clif_displaymessage(sd->fd, "Support target not found.");
+		return false;
+	}
+
+	if (target == sd) {
+		clif_displaymessage(sd->fd, "Support target must be another player.");
+		return false;
+	}
+
+	if (!sd->status.party_id || sd->status.party_id != target->status.party_id || !party_search(sd->status.party_id)) {
+		clif_displaymessage(sd->fd, "Support target must be online and in your party.");
+		return false;
+	}
+
+	sd->aa.support_mode = true;
+	sd->aa.support_follow = follow;
+	sd->aa.support_target_char_id = target->status.char_id;
+
+	pc_setaccountreg(sd, add_str("#aa_support_mode"), 1);
+	pc_setaccountreg(sd, add_str("#aa_support_follow"), follow ? 1 : 0);
+	pc_setaccountreg(sd, add_str("#aa_support_target"), target->status.char_id);
+
+	if (follow)
+		pc_follow(sd, target->id);
+	else if (sd->followtarget != -1)
+		pc_stop_following(sd);
+
+	clif_displaymessage(sd->fd, "Support mode ON.");
+	return true;
+}
+
+void handleAutoSupportMode(const std::vector<std::string>& result, map_session_data* sd) {
+	if (!sd || result.size() < 2)
+		return;
+
+	bool enabled = static_cast<bool>(std::stoi(result.at(1)));
+
+	sd->aa.support_mode = enabled;
+	pc_setaccountreg(sd, add_str("#aa_support_mode"), enabled ? 1 : 0);
+
+	if (!enabled) {
+		sd->aa.support_target_char_id = 0;
+		pc_setaccountreg(sd, add_str("#aa_support_target"), 0);
+		if (sd->followtarget != -1)
+			pc_stop_following(sd);
+		clif_displaymessage(sd->fd, "Support mode OFF.");
+	}
+}
 
 bool find_aa_skill_heal(map_session_data* sd, int skill_id, s_autoheal& found_buff) {
 	auto it = std::find_if(sd->aa.autoheal.begin(), sd->aa.autoheal.end(),

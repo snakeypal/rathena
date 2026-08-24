@@ -28060,8 +28060,25 @@ BUILDIN_FUNC(aa_setautoattack)
 	case 23:
 		handleAutoAttackMonsterSurround(result, sd);
 		break;
+	case 24:
+		handleAutoSupportMode(result, sd);
+		break;
 	}
 
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(aa_setsupport)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	const char* name = script_getstr(st, 2);
+	bool follow = script_hasdata(st, 3) ? static_cast<bool>(script_getnum(st, 3)) : true;
+
+	script_pushint(st, handleAutoSupportTarget(sd, name, follow) ? 1 : 0);
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -28956,6 +28973,7 @@ struct script_function buildin_func[] = {
 	BUILDIN_DEF(aa_getautoattackint, "i?"),
 	BUILDIN_DEF(aa_getstate, ""),
 	BUILDIN_DEF(aa_getdurationtype, ""),
+	BUILDIN_DEF(aa_setsupport, "s?"),
 
 #include <custom/script_def.inc>
 

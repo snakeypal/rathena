@@ -125,6 +125,10 @@ void aa_load(map_session_data* sd) {
 	int type;
 	t_tick tick = gettick();
 
+	sd->aa.support_mode = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_mode")));
+	sd->aa.support_follow = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_follow")));
+	sd->aa.support_target_char_id = static_cast<int>(pc_readaccountreg(sd, add_str("#aa_support_target")));
+
 	// aa_common_config
 	if (Sql_Query(mmysql_handle,
 		"SELECT `stopmelee`,`pickup_item_config`,`prio_item_config`,`aggressive_behavior`,`autositregen_conf`,`autositregen_maxhp`,`autositregen_minhp`,`autositregen_maxsp`,`autositregen_minsp`,`tp_use_teleport`,`tp_use_flywing`,`tp_min_hp`,`tp_delay_nomobmeet`,`tp_mvp`,`tp_miniboss`,`accept_party_request`,`token_siegfried`,`return_to_savepoint`,`map_mob_selection`,`action_on_end`,`monster_surround` "
@@ -1531,6 +1535,9 @@ int aa_status(map_session_data* sd) {
 	// Priority 3 - potion
 	aa_status_potion(sd, status);
 
+	if (sd->aa.support_mode)
+		return aa_status_support(sd, status, last_tick) ? 24 : 23;
+
 	// Priority 4 - heal
 	if (aa_status_heal(sd, status, last_tick)) return 3;
 
@@ -1830,6 +1837,144 @@ bool aa_status_heal(map_session_data* sd, const status_data* status, t_tick last
 	}
 
 	return false; // No healing skill was used
+}
+
+static bool aa_support_is_allowed_job(map_session_data* sd) {
+	if (!sd)
+		return false;
+
+	if ((sd->class_ & MAPID_SECONDMASK) == MAPID_NOVICE)
+		return false;
+
+	return (sd->class_ & MAPID_FIRSTMASK) == MAPID_ACOLYTE;
+}
+
+static bool aa_support_same_party(map_session_data* sd, map_session_data* target) {
+	if (!sd || !target || sd == target)
+		return false;
+
+	if (!sd->status.party_id || sd->status.party_id != target->status.party_id)
+		return false;
+
+	return party_search(sd->status.party_id) != nullptr;
+}
+
+static map_session_data* aa_support_get_target(map_session_data* sd) {
+	if (!sd || !sd->aa.support_target_char_id)
+		return nullptr;
+
+	map_session_data* target = map_charid2sd(sd->aa.support_target_char_id);
+
+	if (!aa_support_same_party(sd, target))
+		return nullptr;
+
+	return target;
+}
+
+static bool aa_support_follow_target(map_session_data* sd, map_session_data* target) {
+	if (!sd || !target || !sd->aa.support_follow)
+		return false;
+
+	if (sd->followtarget != target->id)
+		pc_follow(sd, target->id);
+
+	return true;
+}
+
+static bool aa_support_target_heal(map_session_data* sd, map_session_data* target, t_tick last_tick) {
+	if (!battle_config.feature_autoattack_autoheal || sd->aa.autoheal.empty() || last_tick < sd->aa.skill_cd)
+		return false;
+
+	status_data* target_status = status_get_status_data(*target);
+
+	if (!target_status || target_status->max_hp <= 0)
+		return false;
+
+	int hp_percentage = (target_status->hp * 100) / target_status->max_hp;
+
+	for (auto& autoheal : sd->aa.autoheal) {
+		if (!autoheal.is_active || hp_percentage >= autoheal.min_hp || last_tick < autoheal.last_use)
+			continue;
+
+		if (!aa_canuseskill(sd, autoheal.skill_id, autoheal.skill_lv))
+			continue;
+
+		if (unit_skilluse_id(sd, target->id, autoheal.skill_id, autoheal.skill_lv)) {
+			sd->aa.skill_cd = max64(sd->aa.skill_cd, last_tick + max64(battle_config.feature_autoattack_bskill_delay, skill_delayfix(sd, autoheal.skill_id, autoheal.skill_lv)));
+			autoheal.last_use = sd->aa.skill_cd;
+			return true;
+		}
+	}
+
+	return false;
+}
+
+static bool aa_support_target_buff(map_session_data* sd, map_session_data* target, t_tick last_tick) {
+	if (!battle_config.feature_autoattack_buffskill || sd->aa.autobuffskills.empty() || last_tick < sd->aa.skill_cd)
+		return false;
+
+	for (auto& autobuff : sd->aa.autobuffskills) {
+		if (!autobuff.is_active || last_tick < autobuff.last_use)
+			continue;
+
+		sc_type type = skill_get_sc(autobuff.skill_id);
+
+		if (type != SC_NONE && target->sc.getSCE(type))
+			continue;
+
+		if (!aa_canuseskill(sd, autobuff.skill_id, autobuff.skill_lv))
+			continue;
+
+		if (unit_skilluse_id(sd, target->id, autobuff.skill_id, autobuff.skill_lv)) {
+			sd->aa.skill_cd = max64(sd->aa.skill_cd, last_tick + max64(battle_config.feature_autoattack_bskill_delay, skill_delayfix(sd, autobuff.skill_id, autobuff.skill_lv)));
+			autobuff.last_use = sd->aa.skill_cd;
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool aa_status_support(map_session_data* sd, const status_data* status, t_tick last_tick) {
+	if (!sd || !sd->aa.support_mode)
+		return false;
+
+	if (!aa_support_is_allowed_job(sd)) {
+		std::string msg = "Automessage - Support mode is only available to Acolyte/Priest/High Priest classes.";
+		aa_message(sd, "SupportJob", msg.data(), 300, party_search(sd->status.party_id));
+		sd->aa.support_mode = false;
+		pc_setaccountreg(sd, add_str("#aa_support_mode"), 0);
+		return false;
+	}
+
+	map_session_data* target = aa_support_get_target(sd);
+
+	if (!target) {
+		std::string msg = "Automessage - Support target is offline, missing, or not in party. System Off!";
+		aa_message(sd, "SupportTarget", msg.data(), 300, party_search(sd->status.party_id));
+		sd->aa.support_mode = false;
+		pc_setaccountreg(sd, add_str("#aa_support_mode"), 0);
+		if (sd->followtarget != -1)
+			pc_stop_following(sd);
+		status_change_end(sd, SC_AUTOATTACK);
+		return true;
+	}
+
+	if (pc_isdead(target))
+		return false;
+
+	aa_support_follow_target(sd, target);
+
+	if (sd->m != target->m)
+		return true;
+
+	if (aa_support_target_heal(sd, target, last_tick))
+		return true;
+
+	if (aa_support_target_buff(sd, target, last_tick))
+		return true;
+
+	return false;
 }
 
 //Healing potions

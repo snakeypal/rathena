@@ -190,6 +190,9 @@ struct s_autoattack {
 	bool accept_party_request;
 	bool return_to_savepoint;
 	bool token_siegfried;
+	bool support_mode;
+	bool support_follow;
+	int support_target_char_id;
 	unsigned int pickup_item_config;
 	unsigned int prio_item_config;
 	struct s_teleport teleport;
@@ -259,6 +262,7 @@ bool aa_status_heal(map_session_data* sd, const status_data* status, t_tick last
 bool aa_status_potion(map_session_data* sd, const status_data* status);
 bool aa_status_rest(map_session_data* sd, const status_data* status, t_tick last_tick);
 bool aa_status_buffs(map_session_data* sd, t_tick last_tick);
+bool aa_status_support(map_session_data* sd, const status_data* status, t_tick last_tick);
 void aa_token_respawn(map_session_data* sd, int flag);
 void handle_autospell(map_session_data* sd, int skill_lv);
 bool aa_checkactivestatus(map_session_data* sd, sc_type type);

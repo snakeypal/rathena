@@ -1,0 +1,34 @@
+-	script	autobuff_support	-1,{
+OnInit:
+	bindatcmd "autobuff", strnpcinfo(3) + "::OnCommand", 99, 99;
+	bindatcmd "support", strnpcinfo(3) + "::OnCommand", 99, 99;
+	end;
+
+OnCommand:
+	if (.@atcmd_numparameters < 1) {
+		message strcharinfo(0), "Usage: @autobuff <party member name> [nofollow]";
+		message strcharinfo(0), "Usage: @autobuff off";
+		end;
+	}
+
+	.@cmd$ = strtolower(.@atcmd_parameters$[0]);
+
+	if (.@cmd$ == "off") {
+		aa_setautoattack("24;0");
+		end;
+	}
+
+	.@name$ = .@atcmd_parameters$[0];
+	for (.@i = 1; .@i < .@atcmd_numparameters; ++.@i) {
+		if (strtolower(.@atcmd_parameters$[.@i]) == "nofollow")
+			.@nofollow = 1;
+		else
+			.@name$ += " " + .@atcmd_parameters$[.@i];
+	}
+
+	if (!aa_setsupport(.@name$, !.@nofollow))
+		end;
+
+	message strcharinfo(0), "Support target: " + .@name$ + (.@nofollow ? " (follow disabled)" : "");
+	end;
+}

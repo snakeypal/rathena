@@ -70,6 +70,8 @@ void handleAutoAttackItemPickupConfiguration(const std::vector<std::string>& res
 void handleAutoAttackItemPickupSelection(const std::vector<std::string>& result, map_session_data* sd);
 void handleAutoAttackActionOnEnd(const std::vector<std::string>& result, map_session_data* sd);
 void handleAutoAttackMonsterSurround(const std::vector<std::string>& result, map_session_data* sd);
+bool handleAutoSupportTarget(map_session_data* sd, const char* name, bool follow);
+void handleAutoSupportMode(const std::vector<std::string>& result, map_session_data* sd);
 
 int handleGetautoattackint(map_session_data* sd, const int value);
 
