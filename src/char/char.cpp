@@ -1806,7 +1806,7 @@ int32 char_mmo_char_tobuf( CHARACTER_INFO& info, mmo_charstatus& p ){
 	info.job = p.class_;
 	info.head = p.hair;
 #if PACKETVER >= 20231220
-	info.body = p.body;
+	info.body = ( p.body <= 1 ) ? p.class_ : p.body;
 #elif PACKETVER >= 20141022
 	if( p.body > JOB_SECOND_JOB_START && p.body < JOB_SECOND_JOB_END ){
 		info.body = 1;

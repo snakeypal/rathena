@@ -31,6 +31,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "collection.hpp"
 #include "duel.hpp"
 #include "elemental.hpp"
 #include "guild.hpp"
@@ -5990,6 +5991,35 @@ ACMD_FUNC(localbroadcast)
 }
 
 /*==========================================
+ * @announce <on|off>
+ *------------------------------------------*/
+ACMD_FUNC(announce)
+{
+	nullpo_retr(-1, sd);
+
+	if (!message || !*message) {
+		clif_displaymessage(fd, "Usage: @announce <on|off>");
+		clif_displaymessage(fd, pc_global_announce_enabled(sd) ? "Global announcements are currently ON." : "Global announcements are currently OFF.");
+		return -1;
+	}
+
+	if (strcmpi(message, "on") == 0) {
+		pc_setaccountreg(sd, add_str(GLOBAL_ANNOUNCE_VAR), 1);
+		clif_displaymessage(fd, "Global announcements are now ON.");
+		return 0;
+	}
+
+	if (strcmpi(message, "off") == 0) {
+		pc_setaccountreg(sd, add_str(GLOBAL_ANNOUNCE_VAR), 2);
+		clif_displaymessage(fd, "Global announcements are now OFF.");
+		return 0;
+	}
+
+	clif_displaymessage(fd, "Usage: @announce <on|off>");
+	return -1;
+}
+
+/*==========================================
  * @email <actual@email> <new@email> by [Yor]
  *------------------------------------------*/
 ACMD_FUNC(email)
@@ -11511,6 +11541,27 @@ ACMD_FUNC(afk) {
 	return 0;
 }
 
+/*==========================================
+* @refund_collection
+*------------------------------------------*/
+ACMD_FUNC(refund_collection) {
+	char target_name[NAME_LENGTH] = "";
+	char item_name[ITEM_NAME_LENGTH] = "";
+	int32 amount = 0;
+
+	if (!message || !*message ||
+		(sscanf(message, "\"%23[^\"]\" \"%99[^\"]\" %11d", target_name, item_name, &amount) < 3 &&
+		sscanf(message, "\"%23[^\"]\" %99s %11d", target_name, item_name, &amount) < 3 &&
+		sscanf(message, "%23s \"%99[^\"]\" %11d", target_name, item_name, &amount) < 3 &&
+		sscanf(message, "%23s %99s %11d", target_name, item_name, &amount) < 3) ||
+		amount < 1) {
+		clif_displaymessage(fd, "Usage: @refund_collection <char name/ID> <item name/ID> <amount>");
+		return -1;
+	}
+
+	return collection_refund(sd, target_name, item_name, amount) > 0 ? 0 : -1;
+}
+
 #include <custom/atcommand.inc>
 
 /**
@@ -11627,6 +11678,7 @@ void atcommand_basecommands(void) {
 		ACMD_DEF(agitend),
 		ACMD_DEF(mapexit),
 		ACMD_DEF(idsearch),
+		ACMD_DEF(announce),
 		ACMD_DEF(broadcast), // + /b and /nb
 		ACMD_DEF(localbroadcast), // + /lb and /nlb
 		ACMD_DEF(recallall),

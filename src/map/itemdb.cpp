@@ -3098,6 +3098,9 @@ void ItemGroupDatabase::pc_get_itemgroup_sub( map_session_data& sd, bool identif
 				memset( tmp.option, 0, sizeof( tmp.option ) );
 
 				data->randomOptionGroup->apply( tmp );
+			}else{
+				memset( tmp.option, 0, sizeof( tmp.option ) );
+				itemdb_apply_random_options_by_type( tmp );
 			}
 		}
 
@@ -3244,6 +3247,53 @@ struct item_data* itemdb_search(t_itemid nameid) {
 		id = item_db.find(ITEMID_DUMMY);
 	}
 	return id.get();
+}
+
+bool itemdb_apply_random_options_by_type(struct item& item) {
+	for (size_t i = 0; i < MAX_ITEM_RDM_OPT; i++) {
+		if (item.option[i].id != 0)
+			return false;
+	}
+
+	std::shared_ptr<item_data> id = item_db.find(item.nameid);
+
+	if (id == nullptr)
+		return false;
+
+	const char* group_name = nullptr;
+
+	if (id->type == IT_WEAPON) {
+		group_name = "PRE_RE_RANDOMOPT_WEAPON";
+	} else if (id->type == IT_ARMOR) {
+		if ((id->equip & EQP_GARMENT) != 0)
+			group_name = "PRE_RE_RANDOMOPT_GARMENT";
+		else if ((id->equip & EQP_SHOES) != 0)
+			group_name = "PRE_RE_RANDOMOPT_SHOES";
+		else if ((id->equip & EQP_HAND_L) != 0)
+			group_name = "PRE_RE_RANDOMOPT_SHIELD";
+		else if ((id->equip & EQP_ACC_RL) != 0)
+			group_name = "PRE_RE_RANDOMOPT_ACCESSORY";
+		else if ((id->equip & (EQP_HEAD_LOW | EQP_HEAD_MID | EQP_HEAD_TOP)) != 0)
+			group_name = "PRE_RE_RANDOMOPT_HEADGEAR";
+		else if ((id->equip & EQP_ARMOR) != 0)
+			group_name = "PRE_RE_RANDOMOPT_ARMOR";
+	}
+
+	if (group_name == nullptr)
+		return false;
+
+	uint16 group_id;
+
+	if (!random_option_group.option_get_id(group_name, group_id))
+		return false;
+
+	std::shared_ptr<s_random_opt_group> group = random_option_group.find(group_id);
+
+	if (group == nullptr)
+		return false;
+
+	group->apply(item);
+	return true;
 }
 
 /** Checks if item is equip type or not
@@ -4655,6 +4705,19 @@ void s_random_opt_group::apply( struct item& item ){
 		item_option.value = rnd_value( option->min_value, option->max_value );
 		item_option.param = option->param;
 	};
+	auto has_option = [&]( uint16 id ){
+		if( !this->no_duplicate ){
+			return false;
+		}
+
+		for( size_t i = 0; i < MAX_ITEM_RDM_OPT; i++ ){
+			if( item.option[i].id == id ){
+				return true;
+			}
+		}
+
+		return false;
+	};
 
 	// (Re)initialize all the options
 	for( size_t i = 0; i < MAX_ITEM_RDM_OPT; i++ ){
@@ -4664,12 +4727,22 @@ void s_random_opt_group::apply( struct item& item ){
 	};
 
 	// Apply Must options
-	for( size_t i = 0; i < this->slots.size(); i++ ){
+	size_t slot_count = this->slots.size();
+
+	if( slot_count > MAX_ITEM_RDM_OPT ){
+		slot_count = MAX_ITEM_RDM_OPT;
+	}
+
+	for( size_t i = 0; i < slot_count; i++ ){
+		if( this->slots[static_cast<uint16>(i)].empty() ){
+			continue;
+		}
+
 		// Try to apply an entry
 		for( size_t j = 0, max = this->slots[static_cast<uint16>(i)].size() * 3; j < max; j++ ){
 			std::shared_ptr<s_random_opt_group_entry> option = util::vector_random( this->slots[static_cast<uint16>(i)] );
 
-			if ( rnd_chance<uint16>(option->chance, 10000) ) {
+			if ( !has_option( option->id ) && rnd_chance<uint16>(option->chance, 10000) ) {
 				apply_sub( item.option[i], option );
 				break;
 			}
@@ -4677,7 +4750,20 @@ void s_random_opt_group::apply( struct item& item ){
 
 		// If no entry was applied, assign one
 		if( item.option[i].id == 0 ){
-			std::shared_ptr<s_random_opt_group_entry> option = util::vector_random( this->slots[static_cast<uint16>(i)] );
+			std::shared_ptr<s_random_opt_group_entry> option = nullptr;
+
+			for( size_t j = 0, max = this->slots[static_cast<uint16>(i)].size() * 3; j < max; j++ ){
+				std::shared_ptr<s_random_opt_group_entry> candidate = util::vector_random( this->slots[static_cast<uint16>(i)] );
+
+				if( !has_option( candidate->id ) ){
+					option = candidate;
+					break;
+				}
+			}
+
+			if( option == nullptr ){
+				continue;
+			}
 
 			// Apply an entry without checking the chance
 			apply_sub( item.option[i], option );
@@ -4685,7 +4771,7 @@ void s_random_opt_group::apply( struct item& item ){
 	}
 
 	// Apply Random options (if available)
-	if( this->max_random > 0 ){
+	if( this->max_random > 0 && !this->random_options.empty() ){
 		for( size_t i = 0; i < min( this->max_random, MAX_ITEM_RDM_OPT ); i++ ){
 			// If item already has an option in this slot, skip it
 			if( item.option[i].id > 0 ){
@@ -4694,7 +4780,7 @@ void s_random_opt_group::apply( struct item& item ){
 
 			std::shared_ptr<s_random_opt_group_entry> option = util::vector_random( this->random_options );
 
-			if ( rnd_chance<uint16>(option->chance, 10000) ){
+			if ( !has_option( option->id ) && rnd_chance<uint16>(option->chance, 10000) ){
 				apply_sub( item.option[i], option );
 			}
 		}
@@ -4820,6 +4906,18 @@ uint64 RandomOptionGroupDatabase::parseBodyNode(const ryml::NodeRef& node) {
 	} else {
 		if (!exists)
 			randopt->max_random = 0;
+	}
+
+	if (this->nodeExists(node, "NoDuplicate")) {
+		bool no_duplicate;
+
+		if (!this->asBool(node, "NoDuplicate", no_duplicate))
+			return 0;
+
+		randopt->no_duplicate = no_duplicate;
+	} else {
+		if (!exists)
+			randopt->no_duplicate = false;
 	}
 
 	if (this->nodeExists(node, "Random")) {

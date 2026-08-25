@@ -1,0 +1,435 @@
+# This file is a part of rAthena.
+#
+# Custom pre-renewal type-based random option pools.
+# Source fallback names are PRE_RE_RANDOMOPT_* and are applied by item type.
+# NoDuplicate prevents the same option id from appearing twice on one item.
+
+Header:
+  Type: RANDOM_OPTION_GROUP
+  Version: 1
+
+Body:
+  - Id: 9001
+    Group: PRE_RE_RANDOMOPT_WEAPON
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_ATTPOWER
+            MinValue: 1
+            MaxValue: 10
+            Chance: 10000
+          - Option: VAR_ATTMPOWER
+            MinValue: 1
+            MaxValue: 10
+            Chance: 3500
+      - Slot: 2
+        Options:
+          - Option: VAR_HITSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 10
+            Chance: 7000
+          - Option: VAR_CRITICALSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 5
+            Chance: 3000
+    MaxRandom: 5
+    Random:
+      - Option: VAR_STRAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3500
+      - Option: VAR_DEXAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3500
+      - Option: VAR_LUKAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 2500
+      - Option: VAR_ATTPOWER
+        MinValue: 1
+        MaxValue: 10
+        Chance: 3500
+      - Option: VAR_ATTMPOWER
+        MinValue: 1
+        MaxValue: 10
+        Chance: 2200
+      - Option: VAR_ATKPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 1000
+      - Option: VAR_MAGICATKPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 800
+      - Option: VAR_PLUSASPDPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 800
+      - Option: CLASS_DAMAGE_BOSS_TARGET
+        MinValue: 1
+        MaxValue: 3
+        Chance: 350
+      - Option: DAMAGE_SIZE_SMALL_TARGET
+        MinValue: 1
+        MaxValue: 5
+        Chance: 700
+      - Option: DAMAGE_SIZE_MIDIUM_TARGET
+        MinValue: 1
+        MaxValue: 5
+        Chance: 700
+      - Option: DAMAGE_SIZE_LARGE_TARGET
+        MinValue: 1
+        MaxValue: 5
+        Chance: 700
+      - Option: DAMAGE_SIZE_PERFECT
+        MinValue: 1
+        MaxValue: 1
+        Chance: 120
+      - Option: ADDEXPPERCENT_KILLRACE_ALL
+        MinValue: 1
+        MaxValue: 3
+        Chance: 120
+
+  - Id: 9002
+    Group: PRE_RE_RANDOMOPT_ARMOR
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_MAXHPAMOUNT
+            MinValue: 50
+            MaxValue: 200
+            Chance: 10000
+      - Slot: 2
+        Options:
+          - Option: VAR_ITEMDEFPOWER
+            MinValue: 1
+            MaxValue: 5
+            Chance: 10000
+    MaxRandom: 5
+    Random:
+      - Option: VAR_VITAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3500
+      - Option: VAR_STRAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_DEXAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_MAXHPPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 1800
+      - Option: VAR_MDEFPOWER
+        MinValue: 1
+        MaxValue: 3
+        Chance: 2600
+      - Option: ATTR_TOLERACE_NOTHING
+        MinValue: 1
+        MaxValue: 3
+        Chance: 450
+      - Option: CLASS_DAMAGE_BOSS_USER
+        MinValue: 1
+        MaxValue: 3
+        Chance: 300
+      - Option: RACE_TOLERACE_HUMAN
+        MinValue: 1
+        MaxValue: 3
+        Chance: 300
+
+  - Id: 9003
+    Group: PRE_RE_RANDOMOPT_GARMENT
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_AVOIDSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 10
+            Chance: 10000
+      - Slot: 2
+        Options:
+          - Option: VAR_PLUSAVOIDSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 3
+            Chance: 10000
+    MaxRandom: 5
+    Random:
+      - Option: VAR_AGIAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3500
+      - Option: VAR_VITAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 2500
+      - Option: VAR_LUKAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_AVOIDSUCCESSVALUE
+        MinValue: 1
+        MaxValue: 10
+        Chance: 3000
+      - Option: VAR_MAXHPAMOUNT
+        MinValue: 50
+        MaxValue: 150
+        Chance: 2200
+      - Option: ATTR_TOLERACE_NOTHING
+        MinValue: 1
+        MaxValue: 3
+        Chance: 450
+      - Option: CLASS_DAMAGE_BOSS_USER
+        MinValue: 1
+        MaxValue: 3
+        Chance: 250
+
+  - Id: 9004
+    Group: PRE_RE_RANDOMOPT_SHOES
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_MAXHPAMOUNT
+            MinValue: 50
+            MaxValue: 200
+            Chance: 10000
+      - Slot: 2
+        Options:
+          - Option: VAR_MAXSPAMOUNT
+            MinValue: 20
+            MaxValue: 100
+            Chance: 10000
+    MaxRandom: 5
+    Random:
+      - Option: VAR_AGIAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3000
+      - Option: VAR_VITAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3000
+      - Option: VAR_MAXHPPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 1600
+      - Option: VAR_MAXSPPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 1600
+      - Option: VAR_AVOIDSUCCESSVALUE
+        MinValue: 1
+        MaxValue: 10
+        Chance: 2500
+      - Option: VAR_PLUSAVOIDSUCCESSVALUE
+        MinValue: 1
+        MaxValue: 3
+        Chance: 1400
+      - Option: ADDEXPPERCENT_KILLRACE_ALL
+        MinValue: 1
+        MaxValue: 3
+        Chance: 150
+
+  - Id: 9005
+    Group: PRE_RE_RANDOMOPT_SHIELD
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_ITEMDEFPOWER
+            MinValue: 1
+            MaxValue: 5
+            Chance: 10000
+      - Slot: 2
+        Options:
+          - Option: VAR_MDEFPOWER
+            MinValue: 1
+            MaxValue: 3
+            Chance: 10000
+    MaxRandom: 5
+    Random:
+      - Option: VAR_VITAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 3500
+      - Option: VAR_MAXHPAMOUNT
+        MinValue: 50
+        MaxValue: 150
+        Chance: 3500
+      - Option: VAR_MAXHPPERCENT
+        MinValue: 1
+        MaxValue: 3
+        Chance: 1200
+      - Option: ATTR_TOLERACE_NOTHING
+        MinValue: 1
+        MaxValue: 3
+        Chance: 500
+      - Option: RACE_TOLERACE_HUMAN
+        MinValue: 1
+        MaxValue: 5
+        Chance: 350
+      - Option: CLASS_DAMAGE_BOSS_USER
+        MinValue: 1
+        MaxValue: 3
+        Chance: 300
+
+  - Id: 9006
+    Group: PRE_RE_RANDOMOPT_ACCESSORY
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_STRAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1700
+          - Option: VAR_AGIAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1700
+          - Option: VAR_VITAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1700
+          - Option: VAR_INTAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1700
+          - Option: VAR_DEXAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1700
+          - Option: VAR_LUKAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1700
+      - Slot: 2
+        Options:
+          - Option: VAR_HITSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 5
+            Chance: 3500
+          - Option: VAR_AVOIDSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 5
+            Chance: 3500
+          - Option: VAR_CRITICALSUCCESSVALUE
+            MinValue: 1
+            MaxValue: 5
+            Chance: 2500
+    MaxRandom: 5
+    Random:
+      - Option: VAR_STRAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_AGIAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_VITAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_INTAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_DEXAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: VAR_LUKAMOUNT
+        MinValue: 1
+        MaxValue: 2
+        Chance: 1800
+      - Option: DEC_SPELL_CAST_TIME
+        MinValue: 1
+        MaxValue: 3
+        Chance: 500
+      - Option: DEC_SPELL_DELAY_TIME
+        MinValue: 1
+        MaxValue: 3
+        Chance: 450
+      - Option: DEC_SP_CONSUMPTION
+        MinValue: 1
+        MaxValue: 3
+        Chance: 450
+      - Option: HEAL_MODIFY_PERCENT
+        MinValue: 1
+        MaxValue: 5
+        Chance: 700
+
+  - Id: 9007
+    Group: PRE_RE_RANDOMOPT_HEADGEAR
+    NoDuplicate: true
+    Slots:
+      - Slot: 1
+        Options:
+          - Option: VAR_MAXHPAMOUNT
+            MinValue: 25
+            MaxValue: 150
+            Chance: 6500
+          - Option: VAR_MAXSPAMOUNT
+            MinValue: 10
+            MaxValue: 75
+            Chance: 3500
+      - Slot: 2
+        Options:
+          - Option: VAR_STRAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1600
+          - Option: VAR_AGIAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1600
+          - Option: VAR_VITAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1600
+          - Option: VAR_INTAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1600
+          - Option: VAR_DEXAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1600
+          - Option: VAR_LUKAMOUNT
+            MinValue: 1
+            MaxValue: 2
+            Chance: 1600
+    MaxRandom: 5
+    Random:
+      - Option: VAR_MDEFPOWER
+        MinValue: 1
+        MaxValue: 3
+        Chance: 2500
+      - Option: VAR_HITSUCCESSVALUE
+        MinValue: 1
+        MaxValue: 5
+        Chance: 2500
+      - Option: VAR_AVOIDSUCCESSVALUE
+        MinValue: 1
+        MaxValue: 5
+        Chance: 2500
+      - Option: DEC_SPELL_CAST_TIME
+        MinValue: 1
+        MaxValue: 3
+        Chance: 450
+      - Option: HEAL_MODIFY_PERCENT
+        MinValue: 1
+        MaxValue: 5
+        Chance: 700
+      - Option: ADDEXPPERCENT_KILLRACE_ALL
+        MinValue: 1
+        MaxValue: 2
+        Chance: 100

@@ -43,6 +43,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "collection.hpp"
 #include "date.hpp" // date type enum, date_get()
 #include "elemental.hpp"
 #include "guild.hpp"
@@ -6487,6 +6488,7 @@ BUILDIN_FUNC(copyarray)
 			}
 		}
 	}
+
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -7750,6 +7752,8 @@ BUILDIN_FUNC(getitem)
 		// if not pet egg
 		if (!pet_create_egg(sd, nameid))
 		{
+			memset(it.option, 0, sizeof(it.option));
+			itemdb_apply_random_options_by_type(it);
 			e_additem_result flag = pc_additem( sd, &it, get_count, LOG_TYPE_SCRIPT );
 
 			if( flag != ADDITEM_SUCCESS ){
@@ -7758,7 +7762,13 @@ BUILDIN_FUNC(getitem)
 				return SCRIPT_CMD_FAILURE;
 			}
 		}
+
 	}
+
+	char message[256];
+	snprintf(message, sizeof(message), "[Reward] %s received %ux %s.", sd->status.name, static_cast<unsigned int>(amount), id->ename.c_str());
+	pc_global_announce(message);
+
 	return SCRIPT_CMD_SUCCESS;
 }
 
@@ -7855,6 +7865,9 @@ BUILDIN_FUNC(getitem2)
 	}
 
 	int32 amount = script_getnum(st,3);
+	if (amount <= 0)
+		return SCRIPT_CMD_SUCCESS;
+
 	int32 iden = script_getnum(st,4);
 	int32 ref = script_getnum(st,5);
 	int32 attr = script_getnum(st,6);
@@ -7918,6 +7931,10 @@ BUILDIN_FUNC(getitem2)
 			// if not pet egg
 			if (!pet_create_egg(sd, nameid))
 			{
+				if (offset == 0) {
+					memset(item_tmp.option, 0, sizeof(item_tmp.option));
+					itemdb_apply_random_options_by_type(item_tmp);
+				}
 				e_additem_result flag = pc_additem( sd, &item_tmp, get_count, LOG_TYPE_SCRIPT );
 
 				if( flag != ADDITEM_SUCCESS ){
@@ -7927,6 +7944,10 @@ BUILDIN_FUNC(getitem2)
 				}
 			}
 		}
+
+		char message[256];
+		snprintf(message, sizeof(message), "[Reward] %s received %dx %s.", sd->status.name, amount, item_data->ename.c_str());
+		pc_global_announce(message);
 	}
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -7971,6 +7992,7 @@ BUILDIN_FUNC(rentitem) {
 	it.identify = 1;
 	it.expire_time = (uint32)(time(nullptr) + seconds);
 	it.bound = BOUND_NONE;
+	itemdb_apply_random_options_by_type(it);
 
 	if( (flag = pc_additem(sd, &it, 1, LOG_TYPE_SCRIPT)) )
 	{
@@ -8080,6 +8102,8 @@ BUILDIN_FUNC(rentitem2) {
 			return SCRIPT_CMD_FAILURE;
 		}
 		it.enchantgrade = static_cast<e_enchantgrade>(grade);
+	} else {
+		itemdb_apply_random_options_by_type(it);
 	}
 
 	unsigned char flag = 0;
@@ -8147,6 +8171,7 @@ BUILDIN_FUNC(getnameditem)
 	item_tmp.card[0]=CARD0_CREATE; //we don't use 255! because for example SIGNED WEAPON shouldn't get TOP10 BS Fame bonus [Lupus]
 	item_tmp.card[2]=GetWord(tsd->status.char_id,0);
 	item_tmp.card[3]=GetWord(tsd->status.char_id,1);
+	itemdb_apply_random_options_by_type(item_tmp);
 	if(pc_additem(sd,&item_tmp,1,LOG_TYPE_SCRIPT)) {
 		script_pushint(st,0);
 		return SCRIPT_CMD_SUCCESS;	//Failed to add item, we will not drop if they don't fit
@@ -8235,6 +8260,7 @@ BUILDIN_FUNC(makeitem) {
 		item_tmp.identify = 1;
 	else
 		item_tmp.identify = itemdb_isidentified(nameid);
+	itemdb_apply_random_options_by_type(item_tmp);
 
 	map_addflooritem(&item_tmp, amount, m, x, y, 0, 0, 0, 4, 0, canShowEffect);
 	return SCRIPT_CMD_SUCCESS;
@@ -8350,6 +8376,8 @@ BUILDIN_FUNC(makeitem2) {
 				if (script_getnum(st, 14) != 0)
 					canShowEffect = script_getnum(st, 14) != 0;
 			}
+
+			itemdb_apply_random_options_by_type(item_tmp);
 		}
 
 		map_addflooritem(&item_tmp, amount, m, x, y, 0, 0, 0, 4, 0, canShowEffect);
@@ -27945,6 +27973,8 @@ BUILDIN_FUNC(aa_getautoattackint)
 	case 16:
 	case 17:
 	case 18:
+	case 24:
+	case 25:
 		num = handleGetautoattackint(sd, id);
 		break;
 	case 1:
@@ -28063,6 +28093,21 @@ BUILDIN_FUNC(aa_setautoattack)
 	case 24:
 		handleAutoSupportMode(result, sd);
 		break;
+	case 25:
+		handleAutoSupportTargetMode(result, sd);
+		break;
+	case 26:
+		handleAutoSupportResurrection(result, sd);
+		break;
+	case 27:
+		handleAutoSupportPmCommands(result, sd);
+		break;
+	case 28:
+		handleAutoSupportHealPriority(result, sd);
+		break;
+	case 29:
+		handleAutoSupportFollow(result, sd);
+		break;
 	}
 
 	return SCRIPT_CMD_SUCCESS;
@@ -28103,6 +28148,177 @@ BUILDIN_FUNC(aa_getdurationtype)
 
 	script_pushint(st, battle_config.feature_autoattack_duration_type);
 
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_count)
+{
+	script_pushint(st, static_cast<int32>(collection_db.size()));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_id)
+{
+	int32 index = script_getnum(st, 2);
+	int32 current = 0;
+
+	for (auto& pair : collection_db) {
+		if (current++ == index) {
+			script_pushint(st, pair.first);
+			return SCRIPT_CMD_SUCCESS;
+		}
+	}
+
+	script_pushint(st, 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_name)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+
+	if (collection == nullptr)
+		script_pushconststr(st, "");
+	else
+		script_pushstrcopy(st, collection->name.c_str());
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_desc)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+
+	if (collection == nullptr)
+		script_pushconststr(st, "");
+	else
+		script_pushstrcopy(st, collection->description.c_str());
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_reward)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+
+	if (collection == nullptr)
+		script_pushconststr(st, "");
+	else
+		script_pushstrcopy(st, collection->reward.c_str());
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_item_count)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+
+	script_pushint(st, collection == nullptr ? 0 : static_cast<int32>(collection->items.size()));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_item_id)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+	int32 index = script_getnum(st, 3);
+
+	if (collection == nullptr || index < 0 || static_cast<size_t>(index) >= collection->items.size())
+		script_pushint(st, 0);
+	else
+		script_pushint(st, collection->items[index].nameid);
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_item_name)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+	int32 index = script_getnum(st, 3);
+
+	if (collection == nullptr || index < 0 || static_cast<size_t>(index) >= collection->items.size()) {
+		script_pushconststr(st, "");
+		return SCRIPT_CMD_SUCCESS;
+	}
+
+	std::shared_ptr<item_data> item = item_db.find(collection->items[index].nameid);
+
+	if (item == nullptr)
+		script_pushconststr(st, "");
+	else
+		script_pushstrcopy(st, item->ename.c_str());
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_item_required)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+	int32 index = script_getnum(st, 3);
+
+	if (collection == nullptr || index < 0 || static_cast<size_t>(index) >= collection->items.size())
+		script_pushint(st, 0);
+	else
+		script_pushint(st, collection->items[index].amount);
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_item_deposited)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+	int32 index = script_getnum(st, 3);
+
+	if (collection == nullptr || index < 0 || static_cast<size_t>(index) >= collection->items.size())
+		script_pushint(st, 0);
+	else
+		script_pushint(st, collection_get_deposited(sd, collection->id, collection->items[index].nameid));
+
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_complete)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	script_pushint(st, collection_is_complete(sd, script_getnum(st, 2)) ? 1 : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_bound_type)
+{
+	std::shared_ptr<s_collection_entry> collection = collection_db.find(script_getnum(st, 2));
+
+	script_pushint(st, collection != nullptr && collection->account_wide ? 1 : 0);
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_deposit)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	script_pushint(st, collection_deposit(sd, script_getnum(st, 2), script_getnum(st, 3), script_getnum(st, 4)));
+	return SCRIPT_CMD_SUCCESS;
+}
+
+BUILDIN_FUNC(collection_open)
+{
+	TBL_PC* sd;
+
+	if (!script_rid2sd(sd))
+		return SCRIPT_CMD_SUCCESS;
+
+	script_pushint(st, collection_storage_open(sd, script_getnum(st, 2)) == 0 ? 1 : 0);
 	return SCRIPT_CMD_SUCCESS;
 }
 

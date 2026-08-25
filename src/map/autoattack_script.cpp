@@ -53,12 +53,26 @@ bool handleAutoSupportTarget(map_session_data* sd, const char* name, bool follow
 	}
 
 	sd->aa.support_mode = true;
+	sd->aa.attack_mode = false;
 	sd->aa.support_follow = follow;
 	sd->aa.support_target_char_id = target->status.char_id;
 
 	pc_setaccountreg(sd, add_str("#aa_support_mode"), 1);
 	pc_setaccountreg(sd, add_str("#aa_support_follow"), follow ? 1 : 0);
 	pc_setaccountreg(sd, add_str("#aa_support_target"), target->status.char_id);
+	if (!pc_readaccountreg(sd, add_str("#aa_support_initialized"))) {
+		sd->aa.support_target_mode = 0;
+		sd->aa.support_resurrection = true;
+		sd->aa.support_pm_commands = true;
+		sd->aa.support_heal_priority = true;
+		sd->aa.support_follow = true;
+		pc_setaccountreg(sd, add_str("#aa_support_target_mode"), 0);
+		pc_setaccountreg(sd, add_str("#aa_support_resurrection"), 1);
+		pc_setaccountreg(sd, add_str("#aa_support_pm_commands"), 1);
+		pc_setaccountreg(sd, add_str("#aa_support_heal_priority"), 1);
+		pc_setaccountreg(sd, add_str("#aa_support_follow"), 1);
+		pc_setaccountreg(sd, add_str("#aa_support_initialized"), 1);
+	}
 
 	if (follow)
 		pc_follow(sd, target->id);
@@ -79,12 +93,78 @@ void handleAutoSupportMode(const std::vector<std::string>& result, map_session_d
 	pc_setaccountreg(sd, add_str("#aa_support_mode"), enabled ? 1 : 0);
 
 	if (!enabled) {
+		sd->aa.attack_mode = false;
 		sd->aa.support_target_char_id = 0;
 		pc_setaccountreg(sd, add_str("#aa_support_target"), 0);
 		if (sd->followtarget != -1)
 			pc_stop_following(sd);
+		status_change_end(sd, SC_AUTOATTACK);
 		clif_displaymessage(sd->fd, "Support mode OFF.");
+	} else {
+		sd->aa.attack_mode = false;
 	}
+}
+
+void handleAutoSupportTargetMode(const std::vector<std::string>& result, map_session_data* sd) {
+	if (!sd || result.size() < 2)
+		return;
+
+	int mode = std::stoi(result.at(1));
+
+	if (mode < 0 || mode > 1)
+		mode = 0;
+
+	sd->aa.support_target_mode = static_cast<uint8>(mode);
+	pc_setaccountreg(sd, add_str("#aa_support_target_mode"), mode);
+	clif_displaymessage(sd->fd, mode ? "Support target mode: full party." : "Support target mode: followed player.");
+}
+
+void handleAutoSupportResurrection(const std::vector<std::string>& result, map_session_data* sd) {
+	if (!sd || result.size() < 2)
+		return;
+
+	bool enabled = static_cast<bool>(std::stoi(result.at(1)));
+
+	sd->aa.support_resurrection = enabled;
+	pc_setaccountreg(sd, add_str("#aa_support_resurrection"), enabled ? 1 : 0);
+	clif_displaymessage(sd->fd, enabled ? "Support resurrection ON." : "Support resurrection OFF.");
+}
+
+void handleAutoSupportPmCommands(const std::vector<std::string>& result, map_session_data* sd) {
+	if (!sd || result.size() < 2)
+		return;
+
+	bool enabled = static_cast<bool>(std::stoi(result.at(1)));
+
+	sd->aa.support_pm_commands = enabled;
+	pc_setaccountreg(sd, add_str("#aa_support_pm_commands"), enabled ? 1 : 0);
+	clif_displaymessage(sd->fd, enabled ? "Support PM orders ON." : "Support PM orders OFF.");
+}
+
+void handleAutoSupportHealPriority(const std::vector<std::string>& result, map_session_data* sd) {
+	if (!sd || result.size() < 2)
+		return;
+
+	bool enabled = static_cast<bool>(std::stoi(result.at(1)));
+
+	sd->aa.support_heal_priority = enabled;
+	pc_setaccountreg(sd, add_str("#aa_support_heal_priority"), enabled ? 1 : 0);
+	clif_displaymessage(sd->fd, enabled ? "Support priority: heal before buff." : "Support priority: buff before heal.");
+}
+
+void handleAutoSupportFollow(const std::vector<std::string>& result, map_session_data* sd) {
+	if (!sd || result.size() < 2)
+		return;
+
+	bool enabled = static_cast<bool>(std::stoi(result.at(1)));
+
+	sd->aa.support_follow = enabled;
+	pc_setaccountreg(sd, add_str("#aa_support_follow"), enabled ? 1 : 0);
+
+	if (!enabled && sd->followtarget != -1)
+		pc_stop_following(sd);
+
+	clif_displaymessage(sd->fd, enabled ? "Support follow ON." : "Support follow OFF.");
 }
 
 bool find_aa_skill_heal(map_session_data* sd, int skill_id, s_autoheal& found_buff) {
@@ -691,8 +771,16 @@ bool handleAutoattack_fromitem(map_session_data* sd, t_itemid item_id, t_tick ma
 		break;
 	}
 
-	if(duration_ > 0)
+	if(duration_ > 0) {
+		if (sd->aa.support_mode) {
+			sd->aa.attack_mode = false;
+		} else {
+			sd->aa.attack_mode = true;
+			sd->aa.support_mode = false;
+			pc_setaccountreg(sd, add_str("#aa_support_mode"), 0);
+		}
 		status_change_start(sd, sd, SC_AUTOATTACK, 10000, 0, 0, 0, 0, duration_, SCSTART_NOAVOID);
+	}
 
 	return SCRIPT_CMD_SUCCESS;
 }
@@ -1217,6 +1305,12 @@ extern int handleGetautoattackint(map_session_data* sd, const int value) {
 		break;
 	case 18:
 		result = sd->aa.action_on_end;
+		break;
+	case 24:
+		result = sd->aa.support_mode ? 1 : 0;
+		break;
+	case 25:
+		result = sd->aa.attack_mode ? 1 : 0;
 		break;
 	default:
 		return result;

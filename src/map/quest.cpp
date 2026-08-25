@@ -820,6 +820,7 @@ void quest_update_objective(map_session_data *sd, mob_data* md)
 			entry.nameid = it->nameid;
 			entry.identify = itemdb_isidentified(it->nameid);
 			entry.amount = it->count;
+			itemdb_apply_random_options_by_type(entry);
 //#ifdef BOUND_ITEMS
 //			entry.bound = it->bound;
 //#endif

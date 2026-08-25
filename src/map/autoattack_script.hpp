@@ -72,6 +72,11 @@ void handleAutoAttackActionOnEnd(const std::vector<std::string>& result, map_ses
 void handleAutoAttackMonsterSurround(const std::vector<std::string>& result, map_session_data* sd);
 bool handleAutoSupportTarget(map_session_data* sd, const char* name, bool follow);
 void handleAutoSupportMode(const std::vector<std::string>& result, map_session_data* sd);
+void handleAutoSupportTargetMode(const std::vector<std::string>& result, map_session_data* sd);
+void handleAutoSupportResurrection(const std::vector<std::string>& result, map_session_data* sd);
+void handleAutoSupportPmCommands(const std::vector<std::string>& result, map_session_data* sd);
+void handleAutoSupportHealPriority(const std::vector<std::string>& result, map_session_data* sd);
+void handleAutoSupportFollow(const std::vector<std::string>& result, map_session_data* sd);
 
 int handleGetautoattackint(map_session_data* sd, const int value);
 

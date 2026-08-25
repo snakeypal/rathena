@@ -1,0 +1,40 @@
+Header:
+  Type: COLLECTION_DB
+  Version: 1
+
+Body:
+  - Id: 1
+    Name: "Fabre Card Collection"
+    Description: "Deposit Fabre Cards to unlock a permanent account-wide VIT bonus."
+    Reward: "VIT +1"
+    AccountWide: true
+    MapflagOnly: false
+    Items:
+      - Item: Fabre_Card
+        Amount: 10
+    Bonus: |
+      bonus bVit,1;
+
+  - Id: 2
+    Name: "Pupa Card Collection"
+    Description: "Deposit Pupa Cards to unlock a permanent account-wide Max HP bonus."
+    Reward: "Max HP +100"
+    AccountWide: true
+    MapflagOnly: false
+    Items:
+      - Item: Pupa_Card
+        Amount: 10
+    Bonus: |
+      bonus bMaxHP,100;
+
+  - Id: 3
+    Name: "Drops Card Collection"
+    Description: "Deposit Drops Cards to unlock a permanent account-wide DEX bonus."
+    Reward: "DEX +1"
+    AccountWide: true
+    MapflagOnly: false
+    Items:
+      - Item: Drops_Card
+        Amount: 10
+    Bonus: |
+      bonus bDex,1;

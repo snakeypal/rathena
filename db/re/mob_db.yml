@@ -3000,7 +3000,7 @@ Body:
         Rate: 50
       - Item: Infiltrator
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 30
       - Item: Nightmare_Card
         Rate: 1
@@ -4827,7 +4827,7 @@ Body:
         Rate: 5
       - Item: White_Wing_Suits
         Rate: 50
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 53
       - Item: Sacred_Masque
         Rate: 2183
@@ -4974,7 +4974,7 @@ Body:
     Drops:
       - Item: Evil_Horn
         Rate: 250
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 32
       - Item: Halberd_
         Rate: 1
@@ -5372,7 +5372,7 @@ Body:
         Rate: 2668
       - Item: Petite_DiablOfs_Wing
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 1
       - Item: Partizan_
         Rate: 1
@@ -6430,7 +6430,7 @@ Body:
         Rate: 4500
       - Item: Zargon
         Rate: 450
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 16
       - Item: Tights_
         Rate: 3
@@ -6486,7 +6486,7 @@ Body:
         Rate: 500
       - Item: Katar_Of_Piercing_Wind
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 50
       - Item: Ghost_Scroll_1_5
         Rate: 50
@@ -6526,7 +6526,7 @@ Body:
     Drops:
       - Item: Skel_Bone
         Rate: 4000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 96
       - Item: Bone_Helm
         Rate: 1
@@ -7698,7 +7698,7 @@ Body:
         Rate: 2668
       - Item: Dragon_Train
         Rate: 150
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 31
       - Item: White_Herb
         Rate: 500
@@ -8056,7 +8056,7 @@ Body:
     DamageMotion: 420
     Ai: 19
     Drops:
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 53
       - Item: Iron_Cane
         Rate: 1
@@ -9414,7 +9414,7 @@ Body:
         Rate: 1
       - Item: Skull
         Rate: 750
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 53
       - Item: Key_Of_Clock_Tower
         Rate: 10
@@ -9623,7 +9623,7 @@ Body:
         Rate: 1750
       - Item: Cuffs
         Rate: 20
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 56
       - Item: Zombie_Prisoner_Card
         Rate: 1
@@ -9819,7 +9819,7 @@ Body:
         Rate: 150
       - Item: Frozen_Heart
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 50
       - Item: Izidor
         Rate: 15
@@ -9863,7 +9863,7 @@ Body:
         Rate: 2
       - Item: White_Herb
         Rate: 900
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 75
       - Item: Electric_Wire
         Rate: 50
@@ -9921,7 +9921,7 @@ Body:
         RandomOptionGroup: Group_5
       - Item: Runstone_Mystic
         Rate: 150
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 122
       - Item: Mysteltainn_Card
         Rate: 1
@@ -9975,7 +9975,7 @@ Body:
         RandomOptionGroup: Group_5
       - Item: Steel
         Rate: 60
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 95
       - Item: Tirfing_Card
         Rate: 1
@@ -10027,7 +10027,7 @@ Body:
         RandomOptionGroup: Group_5
       - Item: Steel
         Rate: 60
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 73
       - Item: Executioner_Card
         Rate: 1
@@ -10075,7 +10075,7 @@ Body:
         Rate: 1
       - Item: Brooch_
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 67
       - Item: Anolian_Card
         Rate: 1
@@ -10170,7 +10170,7 @@ Body:
         Rate: 3
       - Item: Centimental_Leaf
         Rate: 3
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 109
       - Item: Muramasa
         Rate: 1
@@ -10223,7 +10223,7 @@ Body:
         Rate: 125
       - Item: Blue_Herb
         Rate: 35
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 48
       - Item: Cramp_Card
         Rate: 1
@@ -10468,7 +10468,7 @@ Body:
         Rate: 2668
       - Item: Yoyo_Tail
         Rate: 3500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 27
       - Item: Banana
         Rate: 2500
@@ -10631,7 +10631,7 @@ Body:
       - Item: Scarlet_Twohand_Sword
         Rate: 50
         RandomOptionGroup: Group_5
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 185
       - Item: Ebone_Armor
         Rate: 5
@@ -12342,7 +12342,7 @@ Body:
         Rate: 125
       - Item: Elunium_Stone
         Rate: 90
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 19
       - Item: Neraid_Card
         Rate: 1
@@ -12534,7 +12534,7 @@ Body:
         RandomOptionGroup: Group_5
       - Item: Pole_Axe
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 93
       - Item: Rough_Wind
         Rate: 75
@@ -13024,7 +13024,7 @@ Body:
         Rate: 15
       - Item: Underground_Key
         Rate: 15
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 82
       - Item: Clock_Card
         Rate: 1
@@ -13271,7 +13271,7 @@ Body:
         Rate: 500
       - Item: Old_Violet_Box
         Rate: 1
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 31
       - Item: Elunium_Stone
         Rate: 104
@@ -13371,7 +13371,7 @@ Body:
         Rate: 1000
       - Item: Arbalest_
         Rate: 2
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 53
       - Item: Raydric_Archer_Card
         Rate: 1
@@ -13468,7 +13468,7 @@ Body:
         Rate: 125
       - Item: Round_Buckler
         Rate: 3
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 82
       - Item: Stalactic_Golem_Card
         Rate: 1
@@ -13715,7 +13715,7 @@ Body:
         Rate: 750
       - Item: Great_Axe
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
       - Item: Chimera_Card
         Rate: 1
@@ -13924,7 +13924,7 @@ Body:
         Rate: 150
       - Item: Gold
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 75
       - Item: Queen's_Hair_Ornament
         Rate: 1
@@ -14831,9 +14831,9 @@ Body:
         Rate: 75
       - Item: Punisher
         Rate: 3
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 300
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 400
       - Item: Gold
         Rate: 1
@@ -14977,7 +14977,7 @@ Body:
         RandomOptionGroup: Group_5
       - Item: Beef_Head_Meat
         Rate: 500
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 8
       - Item: White_Herb
         Rate: 925
@@ -17262,7 +17262,7 @@ Body:
         Rate: 1200
       - Item: Wheel
         Rate: 1100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3
       - Item: Destroyer_
         Rate: 1
@@ -18077,7 +18077,7 @@ Body:
         Rate: 1200
       - Item: Brooch
         Rate: 2
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 10
       - Item: Unholy_Touch
         Rate: 5
@@ -19570,7 +19570,7 @@ Body:
         Rate: 1989
       - Item: Soft_Silk_Cloth
         Rate: 690
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Scarlet_Viollin
         Rate: 50
@@ -22516,7 +22516,7 @@ Body:
         Rate: 1500
       - Item: Bat_Cage
         Rate: 2522
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Loki's_Whispers
         Rate: 1
@@ -22616,7 +22616,7 @@ Body:
         Rate: 1000
       - Item: Mr_Scream
         Rate: 25
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 50
       - Item: Mama's_Knife
         Rate: 2
@@ -22864,7 +22864,7 @@ Body:
         Rate: 1940
       - Item: Amulet
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Boots_
         Rate: 1
@@ -26295,7 +26295,7 @@ Body:
         Rate: 250
       - Item: Emperium
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: Emveretarcon
         Rate: 400
@@ -26343,7 +26343,7 @@ Body:
         Rate: 250
       - Item: Coal
         Rate: 250
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 25
       - Item: Steel
         Rate: 250
@@ -26689,7 +26689,7 @@ Body:
         Rate: 25
       - Item: Cursed_Lucky_Brooch
         Rate: 5
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Teddy_Bear_Card
         Rate: 1
@@ -27190,7 +27190,7 @@ Body:
         Rate: 50
       - Item: Rough_Wind
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Old_Blue_Box
         Rate: 1
@@ -28863,9 +28863,9 @@ Body:
         Rate: 2500
       - Item: Steel
         Rate: 250
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 100
       - Item: Gate_Keeper
         Rate: 3
@@ -28948,7 +28948,7 @@ Body:
         Rate: 150
       - Item: Dusk
         Rate: 3
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Imperial_Cooking_Kits
         Rate: 25
@@ -28996,7 +28996,7 @@ Body:
         Rate: 150
       - Item: Thunder_P_
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Imperial_Cooking_Kits
         Rate: 25
@@ -29044,7 +29044,7 @@ Body:
         Rate: 150
       - Item: Hyper_Changer
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Imperial_Cooking_Kits
         Rate: 25
@@ -29092,7 +29092,7 @@ Body:
         Rate: 150
       - Item: Hyper_Changer
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Oil_Bottle
         Rate: 35
@@ -29205,7 +29205,7 @@ Body:
         Rate: 150
       - Item: Drifter
         Rate: 3
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: High_end_Cooking_Kits
         Rate: 50
@@ -29253,7 +29253,7 @@ Body:
         Rate: 150
       - Item: Long_Barrel_
         Rate: 5
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: High_end_Cooking_Kits
         Rate: 50
@@ -29301,7 +29301,7 @@ Body:
         Rate: 150
       - Item: Hyper_Changer
         Rate: 5
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: High_end_Cooking_Kits
         Rate: 50
@@ -29349,7 +29349,7 @@ Body:
         Rate: 150
       - Item: Hyper_Changer
         Rate: 5
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Oil_Bottle
         Rate: 50
@@ -31312,7 +31312,7 @@ Body:
     ClientAttackMotion: 0
     Ai: 06
     Drops:
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3
       - Item: Piece_Of_Egg_Shell
         Rate: 50
@@ -31789,7 +31789,7 @@ Body:
         Rate: 100
       - Item: Drill_Katar
         Rate: 3
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Vali's_Manteau
         Rate: 10
@@ -31840,7 +31840,7 @@ Body:
       - Item: Scarlet_Knuckle
         Rate: 50
         RandomOptionGroup: Group_5
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Curved_Sword
         Rate: 8
@@ -33395,7 +33395,7 @@ Body:
         Rate: 500
       - Item: Will_Of_Darkness
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: Starsand_Of_Witch
         Rate: 2000
@@ -33537,7 +33537,7 @@ Body:
         Rate: 1500
       - Item: Frozen_Rose
         Rate: 50
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Huuma_Fluttering_Snow
         Rate: 5
@@ -33585,7 +33585,7 @@ Body:
         Rate: 1500
       - Item: Ice_Piece
         Rate: 1500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: Frozen_Bow
         Rate: 1
@@ -36928,7 +36928,7 @@ Body:
         Rate: 2668
       - Item: Yoyo_Tail
         Rate: 3500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 27
       - Item: Banana
         Rate: 2500
@@ -39021,7 +39021,7 @@ Body:
         Rate: 500
       - Item: Dark_Debris
         Rate: 1500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 80
       - Item: Brigan
         Rate: 2425
@@ -39067,7 +39067,7 @@ Body:
         Rate: 500
       - Item: Dark_Debris
         Rate: 1500
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
       - Item: Cyfar
         Rate: 1750
@@ -39111,7 +39111,7 @@ Body:
         Rate: 500
       - Item: Dark_Debris
         Rate: 1500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 80
       - Item: Brigan
         Rate: 2425
@@ -39157,7 +39157,7 @@ Body:
         Rate: 500
       - Item: Dark_Debris
         Rate: 1500
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
       - Item: Cyfar
         Rate: 1750
@@ -39709,9 +39709,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Pauldron
         Rate: 20
@@ -39748,9 +39748,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Celestial_Robe
         Rate: 20
@@ -39787,9 +39787,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Scalpel
         Rate: 75
@@ -39826,9 +39826,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Platinum_Shotel
         Rate: 75
@@ -39865,9 +39865,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Muscle_Cutter
         Rate: 75
@@ -39904,9 +39904,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Battle_Hook
         Rate: 75
@@ -39943,9 +39943,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Ahlspiess
         Rate: 75
@@ -39982,9 +39982,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Lich_Bone_Wand
         Rate: 75
@@ -40021,9 +40021,9 @@ Body:
         Rate: 250
       - Item: Branch_Of_Dead_Tree
         Rate: 5000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2425
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3638
       - Item: Piercing_Staff
         Rate: 75
@@ -41149,7 +41149,7 @@ Body:
         Rate: 50
       - Item: Rough_Wind
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Chameleon_Armor
         Rate: 5
@@ -41198,7 +41198,7 @@ Body:
         Rate: 250
       - Item: Elemental_Sword
         Rate: 3
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: Emveretarcon
         Rate: 400
@@ -41297,7 +41297,7 @@ Body:
         Rate: 1200
       - Item: Wheel
         Rate: 1100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3
       - Item: Life_Link
         Rate: 5
@@ -41345,9 +41345,9 @@ Body:
         Rate: 2500
       - Item: Steel
         Rate: 250
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 100
       - Item: Gate_Keeper
         Rate: 3
@@ -41804,7 +41804,7 @@ Body:
         Rate: 4500
       - Item: Snowy_Horn
         Rate: 10
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 4500
       - Item: Hardrock_Mommos_Card
         Rate: 1
@@ -45687,7 +45687,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
   - Id: 2089
     AegisName: HORN_SCARABA2_EGG
@@ -45724,7 +45724,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
   - Id: 2090
     AegisName: ANTLER_SCARABA_EGG
@@ -45761,7 +45761,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
   - Id: 2091
     AegisName: RAKE_SCARABA_EGG
@@ -45798,7 +45798,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 5
       - Item: Imperial_Guard
         Rate: 250
@@ -48297,7 +48297,7 @@ Body:
         Rate: 500
       - Item: Zargon
         Rate: 1000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 750
       - Item: Oridecon_Stone
         Rate: 750
@@ -48828,7 +48828,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Old_Violet_Box
         Rate: 5
@@ -48867,7 +48867,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Old_Violet_Box
         Rate: 5
@@ -48906,7 +48906,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Old_Violet_Box
         Rate: 5
@@ -48945,7 +48945,7 @@ Body:
         Rate: 2500
       - Item: Honey
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Imperial_Guard
         Rate: 250
@@ -49578,7 +49578,7 @@ Body:
         Rate: 3
       - Item: Brooch_
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 67
       - Item: Mid_Coin_Pocket
         Rate: 3
@@ -51288,7 +51288,7 @@ Body:
         Rate: 1
       - Item: Particles_Of_Energy4
         Rate: 1000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 100
       - Item: Cannon_Spear
         Rate: 10
@@ -51338,7 +51338,7 @@ Body:
         Rate: 1
       - Item: Particles_Of_Energy4
         Rate: 1000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
       - Item: Green_Operation_Coat
         Rate: 10
@@ -51441,7 +51441,7 @@ Body:
         Rate: 2000
       - Item: Particles_Of_Energy4
         Rate: 1000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
       - Item: Sura_Rampage
         Rate: 10
@@ -51493,7 +51493,7 @@ Body:
         Rate: 2000
       - Item: Particles_Of_Energy4
         Rate: 1000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 100
       - Item: Catapult
         Rate: 10
@@ -51543,7 +51543,7 @@ Body:
         Rate: 2000
       - Item: Particles_Of_Energy4
         Rate: 1000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
       - Item: Geffenia_Book_Water
         Rate: 10
@@ -53699,7 +53699,7 @@ Body:
         Rate: 2668
       - Item: Zargon
         Rate: 350
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 13
       - Item: Velum_Guillotine
         Rate: 1
@@ -53743,7 +53743,7 @@ Body:
         Rate: 2668
       - Item: Zargon
         Rate: 350
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 13
       - Item: Velum_Guillotine
         Rate: 1
@@ -53787,7 +53787,7 @@ Body:
         Rate: 2668
       - Item: Zargon
         Rate: 350
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 13
       - Item: Velum_Spear
         Rate: 1
@@ -54094,9 +54094,9 @@ Body:
         Rate: 200
       - Item: Kronos
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54129,9 +54129,9 @@ Body:
         Rate: 200
       - Item: Chrome_Twohand_Sword
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54164,9 +54164,9 @@ Body:
         Rate: 200
       - Item: Kakkung_
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54199,9 +54199,9 @@ Body:
         Rate: 200
       - Item: Oriental_Lute
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54234,9 +54234,9 @@ Body:
         Rate: 200
       - Item: Pocket_Watch
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54269,9 +54269,9 @@ Body:
         Rate: 200
       - Item: Ixion_Wing
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54304,9 +54304,9 @@ Body:
         Rate: 200
       - Item: Chrome_Sword
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1500
       - Item: Bradium
         Rate: 1000
@@ -54564,7 +54564,7 @@ Body:
         Rate: 1000
       - Item: Beautiful_Flower
         Rate: 1000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: Insideout_Shirt
         Rate: 100
@@ -54744,7 +54744,7 @@ Body:
     Drops:
       - Item: Tikbalang_Thick_Spine
         Rate: 500
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 10
       - Item: Insideout_Shirt
         Rate: 100
@@ -60200,7 +60200,7 @@ Body:
         Rate: 10
       - Item: Brigan
         Rate: 3000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Plate_Armor
         Rate: 5
@@ -60243,7 +60243,7 @@ Body:
         Rate: 10
       - Item: Brigan
         Rate: 3000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Tights
         Rate: 5
@@ -60329,7 +60329,7 @@ Body:
         Rate: 200
       - Item: Coagulated_Spell
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Patriotism_Marks
         Rate: 10
@@ -60624,7 +60624,7 @@ Body:
         Rate: 5
       - Item: Muramasa_
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 110
       - Item: Muramasa
         Rate: 10
@@ -60942,7 +60942,7 @@ Body:
         Rate: 1500
       - Item: Great_Axe
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 150
       - Item: Chimera_Card
         Rate: 1
@@ -63691,7 +63691,7 @@ Body:
         Rate: 8750
       - Item: Cuffs
         Rate: 100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 280
       - Item: Zombie_Prisoner_Card
         Rate: 5
@@ -63838,9 +63838,9 @@ Body:
         Rate: 10000
       - Item: Steel
         Rate: 1250
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 500
       - Item: Gate_Keeper
         Rate: 15
@@ -64330,7 +64330,7 @@ Body:
         Rate: 9945
       - Item: Soft_Silk_Cloth
         Rate: 3450
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 25
       - Item: Scarlet_Viollin
         Rate: 250
@@ -64479,7 +64479,7 @@ Body:
         Rate: 15
       - Item: Centimental_Leaf
         Rate: 15
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 545
       - Item: Muramasa
         Rate: 5
@@ -64727,7 +64727,7 @@ Body:
         Rate: 750
       - Item: Drifter
         Rate: 15
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 25
       - Item: High_end_Cooking_Kits
         Rate: 250
@@ -65279,7 +65279,7 @@ Body:
         Rate: 125
       - Item: Cursed_Lucky_Brooch
         Rate: 25
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 250
       - Item: Teddy_Bear_Card
         Rate: 5
@@ -65671,7 +65671,7 @@ Body:
         Rate: 625
       - Item: Round_Buckler
         Rate: 15
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 410
       - Item: Stalactic_Golem_Card
         Rate: 5
@@ -67924,7 +67924,7 @@ Body:
     Ai: 19
 #   Class: 6   # TODO
     Drops:
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 265
       - Item: Iron_Cane
         Rate: 5
@@ -67973,7 +67973,7 @@ Body:
     Ai: 19
 #   Class: 6   # TODO
     Drops:
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 265
       - Item: Iron_Cane
         Rate: 5
@@ -70080,7 +70080,7 @@ Body:
         Rate: 25
       - Item: Muramasa_
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 550
       - Item: Muramasa
         Rate: 50
@@ -70461,7 +70461,7 @@ Body:
         Rate: 2500
       - Item: Dark_Debris
         Rate: 7500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 400
       - Item: Brigan
         Rate: 10000
@@ -70507,7 +70507,7 @@ Body:
         Rate: 2500
       - Item: Dark_Debris
         Rate: 7500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 400
       - Item: Brigan
         Rate: 10000
@@ -70553,7 +70553,7 @@ Body:
         Rate: 2500
       - Item: Dark_Debris
         Rate: 7500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 400
       - Item: Brigan
         Rate: 10000
@@ -70841,7 +70841,7 @@ Body:
         Rate: 1250
       - Item: Emperium
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 200
       - Item: Emveretarcon
         Rate: 2000
@@ -71667,7 +71667,7 @@ Body:
         RandomOptionGroup: Group_5
       - Item: Beef_Head_Meat
         Rate: 2500
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: White_Herb
         Rate: 4625
@@ -72006,7 +72006,7 @@ Body:
         Rate: 7500
       - Item: Bat_Cage
         Rate: 10000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 250
       - Item: Loki's_Whispers
         Rate: 5
@@ -72982,7 +72982,7 @@ Body:
         Rate: 7500
       - Item: Frozen_Rose
         Rate: 250
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 25
       - Item: Huuma_Fluttering_Snow
         Rate: 25
@@ -73077,7 +73077,7 @@ Body:
         Rate: 9700
       - Item: Amulet
         Rate: 250
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 25
       - Item: Boots_
         Rate: 5
@@ -74113,7 +74113,7 @@ Body:
         Rate: 10000
       - Item: Zargon
         Rate: 1750
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 65
       - Item: Velum_Guillotine
         Rate: 5
@@ -74157,7 +74157,7 @@ Body:
         Rate: 10000
       - Item: Zargon
         Rate: 1750
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 65
       - Item: Velum_Guillotine
         Rate: 5
@@ -75873,7 +75873,7 @@ Body:
         Rate: 750
       - Item: Dusk
         Rate: 15
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 25
       - Item: Imperial_Cooking_Kits
         Rate: 125
@@ -75918,7 +75918,7 @@ Body:
         Rate: 10000
       - Item: Petite_DiablOfs_Wing
         Rate: 1000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 5
       - Item: Partizan_
         Rate: 5
@@ -76701,7 +76701,7 @@ Body:
         Rate: 75
       - Item: Underground_Key
         Rate: 75
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 410
       - Item: Clock_Card
         Rate: 5
@@ -76750,7 +76750,7 @@ Body:
         Rate: 75
       - Item: Underground_Key
         Rate: 75
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 410
       - Item: Clock_Card
         Rate: 5
@@ -76937,7 +76937,7 @@ Body:
         Rate: 5
       - Item: Telekinetic_Orb
         Rate: 100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 500
       - Item: Creeper_Bow
         Rate: 50
@@ -77137,7 +77137,7 @@ Body:
         Rate: 5000
       - Item: Beautiful_Flower
         Rate: 5000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 50
       - Item: Insideout_Shirt
         Rate: 500
@@ -77573,7 +77573,7 @@ Body:
         Rate: 2500
       - Item: Zargon
         Rate: 5000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3750
       - Item: Oridecon_Stone
         Rate: 3750
@@ -77936,7 +77936,7 @@ Body:
         Rate: 6000
       - Item: Wheel
         Rate: 5500
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 15
       - Item: Destroyer_
         Rate: 5
@@ -78120,7 +78120,7 @@ Body:
         Rate: 5
       - Item: Brooch_
         Rate: 5
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 335
       - Item: Anolian_Card
         Rate: 5
@@ -78599,7 +78599,7 @@ Body:
         Rate: 500
       - Item: Drill_Katar
         Rate: 15
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 25
       - Item: Vali's_Manteau
         Rate: 50
@@ -78644,7 +78644,7 @@ Body:
         Rate: 5
       - Item: Skull
         Rate: 3750
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 265
       - Item: Key_Of_Clock_Tower
         Rate: 50
@@ -78957,7 +78957,7 @@ Body:
         Rate: 70
       - Item: Shadowdecon_Ore
         Rate: 70
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
       - Item: Key_Of_Twisted_Time
         Rate: 10
@@ -85050,7 +85050,7 @@ Body:
         Rate: 50
       - Item: Rough_Wind
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 1
       - Item: Old_Blue_Box
         Rate: 1
@@ -85176,7 +85176,7 @@ Body:
         Rate: 500
       - Item: Treasure_Box
         Rate: 1
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: AirShip_Raid_Card
         Rate: 1
@@ -85682,7 +85682,7 @@ Body:
         Rate: 750
       - Item: Great_Axe
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
 #  - Id: 3201
 #    AegisName: LUCKYCASE
@@ -90427,7 +90427,7 @@ Body:
         Rate: 500
       - Item: Old_Violet_Box
         Rate: 1
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 31
       - Item: Elunium_Stone
         Rate: 104
@@ -90722,7 +90722,7 @@ Body:
         Rate: 750
       - Item: Great_Axe
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
       - Item: IFN_Chimera_Card
         Rate: 1
@@ -91441,7 +91441,7 @@ Body:
         Rate: 100
       - Item: Rough_Wind
         Rate: 100
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: Old_Blue_Box
         Rate: 1
@@ -92026,9 +92026,9 @@ Body:
         Rate: 1004
       - Item: Seed_Of_Yggdrasil
         Rate: 2005
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 3245
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3245
       - Item: As_Bdy_Knight_Card
         Rate: 1
@@ -92073,9 +92073,9 @@ Body:
         Rate: 1004
       - Item: Seed_Of_Yggdrasil
         Rate: 2005
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 3245
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 3245
       - Item: As_Wind_Ghost_Card
         Rate: 1
@@ -93184,7 +93184,7 @@ Body:
         Rate: 80
       - Item: Old_Violet_Box
         Rate: 80
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 100
       - Item: Carnium
         Rate: 100
@@ -93234,7 +93234,7 @@ Body:
         Rate: 80
       - Item: Old_Blue_Box
         Rate: 80
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
       - Item: Bradium
         Rate: 100
@@ -93341,9 +93341,9 @@ Body:
         Rate: 8000
       - Item: Old_Violet_Box
         Rate: 80
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 100
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 100
       - Item: Four_Leaf_Clover
         Rate: 1
@@ -94530,7 +94530,7 @@ Body:
         Rate: 3
       - Item: Oridecon_Stone
         Rate: 15
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 8
   - Id: 3623
     AegisName: EP16_2_MM_U_ENERGY_R
@@ -94674,7 +94674,7 @@ Body:
         Rate: 500
       - Item: Elunium_Stone
         Rate: 15
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 8
       - Item: Dust_Fire
         Rate: 20
@@ -94901,7 +94901,7 @@ Body:
         Rate: 30
       - Item: Build_Up_Potion_SS
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
       - Item: Human_Kimera_Card
         Rate: 1
@@ -94950,7 +94950,7 @@ Body:
         Rate: 30
       - Item: Build_Up_Potion_SC
         Rate: 200
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 80
       - Item: Matter_Kimera_Card
         Rate: 1
@@ -95083,7 +95083,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 9
       - Item: Skel_Bone
         Rate: 1600
@@ -95131,7 +95131,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 36
       - Item: Skel_Bone
         Rate: 1600
@@ -95179,7 +95179,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 90
       - Item: Skel_Bone
         Rate: 1600
@@ -95227,7 +95227,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 360
       - Item: Skel_Bone
         Rate: 1600
@@ -95275,7 +95275,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 360
       - Item: Skel_Bone
         Rate: 1600
@@ -95323,7 +95323,7 @@ Body:
     DamageMotion: 576
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 360
       - Item: Skel_Bone
         Rate: 1600
@@ -96107,7 +96107,7 @@ Body:
         Rate: 10
       - Item: Inverse_Scale_
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 30
       - Item: Nightmare_Card
         Rate: 1
@@ -96157,7 +96157,7 @@ Body:
         Rate: 500
       - Item: Inverse_Scale_
         Rate: 1
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 30
       - Item: Nightmare_Card
         Rate: 1
@@ -96197,7 +96197,7 @@ Body:
         Rate: 4500
       - Item: Zargon
         Rate: 450
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 16
       - Item: StoneForWork
         Rate: 10
@@ -96245,7 +96245,7 @@ Body:
         Rate: 4500
       - Item: Zargon
         Rate: 450
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 16
       - Item: StoneForWork
         Rate: 500
@@ -96291,7 +96291,7 @@ Body:
     Drops:
       - Item: Horrendous_Mouth
         Rate: 3000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 50
       - Item: White_Herb
         Rate: 350
@@ -96339,7 +96339,7 @@ Body:
     Drops:
       - Item: Horrendous_Mouth
         Rate: 3000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 50
       - Item: White_Herb
         Rate: 350
@@ -96385,7 +96385,7 @@ Body:
     DamageMotion: 384
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 30
       - Item: Tooth_Of_Bat
         Rate: 1500
@@ -96433,7 +96433,7 @@ Body:
     DamageMotion: 384
     Ai: 04
     Drops:
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 30
       - Item: Tooth_Of_Bat
         Rate: 1500
@@ -100152,7 +100152,7 @@ Body:
         Rate: 1000
       - Item: Iron_Ore
         Rate: 2000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 500
       - Item: Bearopy
         Rate: 1500
@@ -100196,7 +100196,7 @@ Body:
         Rate: 1500
       - Item: NasariansSoulstone
         Rate: 1000
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 500
       - Item: Screw
         Rate: 2500
@@ -100366,9 +100366,9 @@ Body:
     DamageMotion: 504
     Ai: 21
     Drops:
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 2000
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 2000
       - Item: Clay_Doll
         Rate: 1500
@@ -100499,7 +100499,7 @@ Body:
         Rate: 250
       - Item: Coal
         Rate: 250
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 40
       - Item: Sinister_Obsidian_Card
         Rate: 1
@@ -100819,7 +100819,7 @@ Body:
         Rate: 700
       - Item: Elunium_Stone
         Rate: 104
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 31
       - Item: Token_Of_Bigstone
         Rate: 250
@@ -101483,7 +101483,7 @@ Body:
         Rate: 800
       - Item: Elunium_Stone
         Rate: 120
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 20
       - Item: EP17_1_EVT39
         Rate: 3
@@ -101757,7 +101757,7 @@ Body:
         Rate: 1250
       - Item: Elunium_Stone
         Rate: 150
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 12
       - Item: CrudeAmmo
         Rate: 800
@@ -101891,7 +101891,7 @@ Body:
         Rate: 1250
       - Item: Elunium_Stone
         Rate: 150
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 12
       - Item: EP17_1_EVT39
         Rate: 5
@@ -101937,7 +101937,7 @@ Body:
         Rate: 2500
       - Item: Elunium_Stone
         Rate: 300
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 24
       - Item: EP17_1_EVT39
         Rate: 10
@@ -101987,7 +101987,7 @@ Body:
         Rate: 1250
       - Item: Oridecon_Stone
         Rate: 150
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 12
       - Item: EP17_1_EVT02
         Rate: 10
@@ -102031,7 +102031,7 @@ Body:
         Rate: 2500
       - Item: Elunium_Stone
         Rate: 300
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 24
       - Item: EP17_1_EVT39
         Rate: 10
@@ -102272,7 +102272,7 @@ Body:
         Rate: 800
       - Item: Elunium_Stone
         Rate: 120
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: EP17_1_EVT39
         Rate: 5
@@ -102318,7 +102318,7 @@ Body:
         Rate: 1600
       - Item: Elunium_Stone
         Rate: 240
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 20
       - Item: EP17_1_EVT39
         Rate: 10
@@ -102549,7 +102549,7 @@ Body:
         Rate: 970
       - Item: Petite_DiablOfs_Wing
         Rate: 75
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 6
       - Item: Crystal_Arrow_Container
         Rate: 6
@@ -102647,7 +102647,7 @@ Body:
         Rate: 1750
       - Item: Spoon_Stub
         Rate: 50
-      - Item: Elunium
+      - Item: Elunium_Stone
         Rate: 10
       - Item: Zelunium_Ore
         Rate: 120
@@ -103366,7 +103366,7 @@ Body:
         Rate: 2425
       - Item: Centimental_Leaf
         Rate: 3
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 57
       - Item: Zelunium_Ore
         Rate: 120
@@ -104032,7 +104032,7 @@ Body:
         Rate: 150
       - Item: Zelunium_Ore
         Rate: 150
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: Emveretarcon
         Rate: 400
@@ -104080,7 +104080,7 @@ Body:
         Rate: 150
       - Item: Zelunium_Ore
         Rate: 150
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: Emveretarcon
         Rate: 400
@@ -104128,7 +104128,7 @@ Body:
         Rate: 150
       - Item: Zelunium_Ore
         Rate: 150
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: Emveretarcon
         Rate: 400
@@ -104176,7 +104176,7 @@ Body:
         Rate: 150
       - Item: Zelunium_Ore
         Rate: 150
-      - Item: Oridecon
+      - Item: Oridecon_Stone
         Rate: 40
       - Item: Emveretarcon
         Rate: 400

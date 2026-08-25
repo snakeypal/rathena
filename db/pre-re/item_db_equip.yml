@@ -2716,6 +2716,7 @@ Body:
     Type: Weapon
     SubType: Dagger
     Buy: 14000
+    Sell: 3500
     Weight: 600
     Attack: 73
     Range: 1
@@ -2785,6 +2786,7 @@ Body:
     Type: Weapon
     SubType: Dagger
     Buy: 19500
+    Sell: 4875
     Weight: 700
     Attack: 87
     Range: 1
@@ -2820,6 +2822,7 @@ Body:
     Type: Weapon
     SubType: Dagger
     Buy: 19500
+    Sell: 4875
     Weight: 700
     Attack: 87
     Range: 1
@@ -6885,6 +6888,7 @@ Body:
     Type: Weapon
     SubType: 2hSpear
     Buy: 13000
+    Sell: 3250
     Weight: 1000
     Attack: 84
     Range: 3
@@ -6904,6 +6908,7 @@ Body:
     Type: Weapon
     SubType: 2hSpear
     Buy: 13000
+    Sell: 3250
     Weight: 1000
     Attack: 84
     Range: 3
@@ -7961,6 +7966,7 @@ Body:
     Type: Weapon
     SubType: Mace
     Buy: 16000
+    Sell: 4000
     Weight: 900
     Attack: 69
     Range: 1
@@ -7986,6 +7992,7 @@ Body:
     Type: Weapon
     SubType: Mace
     Buy: 16000
+    Sell: 4000
     Weight: 900
     Attack: 69
     Range: 1
@@ -16929,6 +16936,7 @@ Body:
     Name: Padded Armor
     Type: Armor
     Buy: 48000
+    Sell: 12000
     Weight: 2800
     Defense: 7
     Jobs:
@@ -16950,6 +16958,7 @@ Body:
     Name: Padded Armor
     Type: Armor
     Buy: 48000
+    Sell: 12000
     Weight: 2800
     Defense: 7
     Slots: 1
@@ -17269,6 +17278,7 @@ Body:
     Name: Wooden Mail
     Type: Armor
     Buy: 5500
+    Sell: 1375
     Weight: 1000
     Defense: 4
     Slots: 1
@@ -18799,6 +18809,7 @@ Body:
     Name: Boots
     Type: Armor
     Buy: 18000
+    Sell: 4500
     Weight: 600
     Defense: 4
     Jobs:
@@ -18826,6 +18837,7 @@ Body:
     Name: Boots
     Type: Armor
     Buy: 18000
+    Sell: 4500
     Weight: 600
     Defense: 4
     Slots: 1
@@ -19823,6 +19835,7 @@ Body:
     Name: Manteau
     Type: Armor
     Buy: 32000
+    Sell: 8000
     Weight: 600
     Defense: 4
     Jobs:
@@ -19846,6 +19859,7 @@ Body:
     Name: Manteau
     Type: Armor
     Buy: 32000
+    Sell: 8000
     Weight: 600
     Defense: 4
     Slots: 1
@@ -19888,6 +19902,7 @@ Body:
     Name: Ragamuffin Manteau
     Type: Armor
     Buy: 56000
+    Sell: 14000
     Weight: 500
     Defense: 1
     Jobs:
@@ -20152,6 +20167,7 @@ Body:
     Name: Undershirt
     Type: Armor
     Buy: 20000
+    Sell: 5000
     Weight: 150
     Defense: 2
     Locations:
@@ -21015,6 +21031,7 @@ Body:
     Name: Skull Ring
     Type: Armor
     Buy: 10000
+    Sell: 2500
     Weight: 100
     Locations:
       Both_Accessory: true
@@ -21024,6 +21041,7 @@ Body:
     Name: Gold Ring
     Type: Armor
     Buy: 30000
+    Sell: 7500
     Weight: 100
     Locations:
       Both_Accessory: true
@@ -21033,6 +21051,7 @@ Body:
     Name: Silver Ring
     Type: Armor
     Buy: 20000
+    Sell: 5000
     Weight: 100
     Locations:
       Both_Accessory: true
@@ -21042,6 +21061,7 @@ Body:
     Name: Flower Ring
     Type: Armor
     Buy: 1500
+    Sell: 375
     Weight: 100
     Locations:
       Both_Accessory: true
@@ -21051,6 +21071,7 @@ Body:
     Name: Diamond Ring
     Type: Armor
     Buy: 45000
+    Sell: 11250
     Weight: 100
     Locations:
       Both_Accessory: true
@@ -21665,6 +21686,7 @@ Body:
     Name: Shinobi Sash
     Type: Armor
     Buy: 20000
+    Sell: 5000
     Weight: 300
     Defense: 1
     Jobs:

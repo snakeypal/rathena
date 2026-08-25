@@ -3370,6 +3370,7 @@ struct s_random_opt_group {
 	std::string name;
 	std::map<uint16, std::vector<std::shared_ptr<s_random_opt_group_entry>>> slots;
 	uint16 max_random;
+	bool no_duplicate;
 	std::vector<std::shared_ptr<s_random_opt_group_entry>> random_options;
 
 public:
@@ -3801,6 +3802,7 @@ extern ItemPackageDatabase item_package_db;
 
 uint16 itemdb_searchname_array(std::map<t_itemid, std::shared_ptr<item_data>> &data, uint16 size, const char *str);
 struct item_data* itemdb_search(t_itemid nameid);
+bool itemdb_apply_random_options_by_type(struct item& item);
 
 [[deprecated("Please upgrade your code to item_db.exists() or item_db.find()! This function will be dropped soon!")]]
 std::shared_ptr<item_data> itemdb_exists(t_itemid nameid);

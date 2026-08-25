@@ -46,6 +46,7 @@ Body:
     Name: Player
     Level: 0
     Commands:
+      announce: true
       changedress: true
       resurrect: true
     Permissions:

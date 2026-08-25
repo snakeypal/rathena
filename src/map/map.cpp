@@ -33,6 +33,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "collection.hpp"
 #include "duel.hpp"
 #include "elemental.hpp"
 #include "guild.hpp"
@@ -5049,6 +5050,7 @@ void MapServer::finalize(){
 	do_final_npc();
 	do_final_quest();
 	do_final_achievement();
+	do_final_collection();
 	do_final_script();
 	do_final_instance();
 	do_final_itemdb();
@@ -5440,6 +5442,7 @@ bool MapServer::initialize( int32 argc, char *argv[] ){
 	do_init_elemental();
 	do_init_quest();
 	do_init_achievement();
+	do_init_collection();
 	do_init_battleground();
 	do_init_npc();
 	do_init_unit();

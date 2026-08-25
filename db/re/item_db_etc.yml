@@ -124,6 +124,7 @@ Body:
     Name: Ora Ora
     Type: Etc
     Buy: 55000
+    Sell: 13750
     Weight: 200
     Flags:
       BuyingStore: true
@@ -164,6 +165,7 @@ Body:
     Name: Four Leaf Clover
     Type: Etc
     Buy: 80000
+    Sell: 20000
     Weight: 10
     Flags:
       BuyingStore: true
@@ -260,6 +262,7 @@ Body:
     Name: Garnet
     Type: Etc
     Buy: 6000
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -268,6 +271,7 @@ Body:
     Name: Amethyst
     Type: Etc
     Buy: 6000
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -276,6 +280,7 @@ Body:
     Name: Aquamarine
     Type: Etc
     Buy: 6000
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -284,6 +289,7 @@ Body:
     Name: Emerald
     Type: Etc
     Buy: 4500
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -292,6 +298,7 @@ Body:
     Name: Pearl
     Type: Etc
     Buy: 6000
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -300,6 +307,7 @@ Body:
     Name: Ruby
     Type: Etc
     Buy: 4500
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -316,6 +324,7 @@ Body:
     Name: Sardonyx
     Type: Etc
     Buy: 6000
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -324,6 +333,7 @@ Body:
     Name: Sapphire
     Type: Etc
     Buy: 4500
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -332,6 +342,7 @@ Body:
     Name: Opal
     Type: Etc
     Buy: 6000
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -340,6 +351,7 @@ Body:
     Name: Topaz
     Type: Etc
     Buy: 4500
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -348,6 +360,7 @@ Body:
     Name: Zircon
     Type: Etc
     Buy: 4500
+    Sell: 1500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -356,6 +369,7 @@ Body:
     Name: 1carat Diamond
     Type: Etc
     Buy: 7500
+    Sell: 2500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -364,6 +378,7 @@ Body:
     Name: 2carat Diamond
     Type: Etc
     Buy: 25000
+    Sell: 6250
     Weight: 100
     Flags:
       BuyingStore: true
@@ -372,6 +387,7 @@ Body:
     Name: 3carat Diamond
     Type: Etc
     Buy: 55000
+    Sell: 13750
     Weight: 100
     Flags:
       BuyingStore: true
@@ -496,6 +512,7 @@ Body:
     Name: Crystal Mirror
     Type: Etc
     Buy: 15000
+    Sell: 3750
     Weight: 50
     Flags:
       BuyingStore: true
@@ -504,6 +521,7 @@ Body:
     Name: Witherless Rose
     Type: Etc
     Buy: 41250
+    Sell: 13750
     Weight: 10
     Flags:
       BuyingStore: true
@@ -512,6 +530,7 @@ Body:
     Name: Frozen Rose
     Type: Etc
     Buy: 35000
+    Sell: 8750
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1128,6 +1147,7 @@ Body:
     Name: Turtle Shell
     Type: Etc
     Buy: 680
+    Sell: 170
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1306,6 +1326,7 @@ Body:
     Name: Red Blood
     Type: Etc
     Buy: 1000
+    Sell: 250
     Weight: 50
     Flags:
       BuyingStore: true
@@ -1314,6 +1335,7 @@ Body:
     Name: Crystal Blue
     Type: Etc
     Buy: 1000
+    Sell: 250
     Weight: 50
     Flags:
       BuyingStore: true
@@ -1322,6 +1344,7 @@ Body:
     Name: Wind of Verdure
     Type: Etc
     Buy: 1000
+    Sell: 250
     Weight: 50
     Flags:
       BuyingStore: true
@@ -1330,6 +1353,7 @@ Body:
     Name: Green Live
     Type: Etc
     Buy: 1000
+    Sell: 250
     Weight: 50
     Flags:
       BuyingStore: true
@@ -1338,6 +1362,7 @@ Body:
     Name: Flame Heart
     Type: Etc
     Buy: 3000
+    Sell: 750
     Weight: 300
     Flags:
       BuyingStore: true
@@ -1346,6 +1371,7 @@ Body:
     Name: Mystic Frozen
     Type: Etc
     Buy: 3000
+    Sell: 750
     Weight: 300
     Flags:
       BuyingStore: true
@@ -1354,6 +1380,7 @@ Body:
     Name: Rough Wind
     Type: Etc
     Buy: 3000
+    Sell: 750
     Weight: 300
     Flags:
       BuyingStore: true
@@ -1362,6 +1389,7 @@ Body:
     Name: Great Nature
     Type: Etc
     Buy: 3000
+    Sell: 750
     Weight: 300
     Flags:
       BuyingStore: true
@@ -1386,6 +1414,7 @@ Body:
     Name: Star Crumb
     Type: Etc
     Buy: 4500
+    Sell: 1125
     Weight: 100
     Flags:
       BuyingStore: true
@@ -1394,6 +1423,7 @@ Body:
     Name: Star Dust
     Type: Etc
     Buy: 1500
+    Sell: 375
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1562,6 +1592,7 @@ Body:
     Name: Nine Tails
     Type: Etc
     Buy: 650
+    Sell: 165
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1682,6 +1713,7 @@ Body:
     Name: Dragon Tail
     Type: Etc
     Buy: 1200
+    Sell: 300
     Weight: 10
     Flags:
       BuyingStore: true
@@ -1698,6 +1730,7 @@ Body:
     Name: Little Evil Wing
     Type: Etc
     Buy: 2000
+    Sell: 500
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2108,6 +2141,7 @@ Body:
     Name: Manacles
     Type: Etc
     Buy: 658
+    Sell: 165
     Weight: 10
     Flags:
       BuyingStore: true
@@ -2666,19 +2700,15 @@ Body:
       Ammo: true
     EquipLevelMin: 95
   - Id: 4001
-    AegisName: Poring_Card
-    Name: Poring Card
-    Type: Card
+    AegisName: Autobuff_Support_Device
+    Name: Autobuff Support Device
+    Type: Usable
     Buy: 20
     Weight: 10
-    Locations:
-      Armor: true
     Flags:
-      BuyingStore: true
-      DropEffect: CLIENT
+      NoConsume: true
     Script: |
-      bonus bLuk,2;
-      bonus bFlee2,1;
+      callfunc "F_autobuff_support";
   - Id: 4002
     AegisName: Fabre_Card
     Name: Fabre Card
@@ -24460,6 +24490,7 @@ Body:
     Name: Sea-Otter Fur
     Type: Etc
     Buy: 820
+    Sell: 205
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24468,6 +24499,7 @@ Body:
     Name: Ice Cubic
     Type: Etc
     Buy: 660
+    Sell: 165
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24476,6 +24508,7 @@ Body:
     Name: Stone Fragment
     Type: Etc
     Buy: 640
+    Sell: 160
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24484,6 +24517,7 @@ Body:
     Name: Burnt Tree
     Type: Etc
     Buy: 722
+    Sell: 185
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24492,6 +24526,7 @@ Body:
     Name: Destroyed Armor
     Type: Etc
     Buy: 1042
+    Sell: 265
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24516,6 +24551,7 @@ Body:
     Name: Old Shuriken
     Type: Etc
     Buy: 1780
+    Sell: 445
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24692,6 +24728,7 @@ Body:
     Name: Fragment
     Type: Etc
     Buy: 1344
+    Sell: 336
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24716,6 +24753,7 @@ Body:
     Name: Burning Heart
     Type: Etc
     Buy: 924
+    Sell: 231
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24740,6 +24778,7 @@ Body:
     Name: Sharp Leaf
     Type: Etc
     Buy: 806
+    Sell: 205
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24828,6 +24867,7 @@ Body:
     Name: Slick Paper
     Type: Etc
     Buy: 706
+    Sell: 180
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24860,6 +24900,7 @@ Body:
     Name: Harpy Feather
     Type: Etc
     Buy: 1142
+    Sell: 290
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24868,6 +24909,7 @@ Body:
     Name: Harpy Talon
     Type: Etc
     Buy: 1210
+    Sell: 305
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24892,6 +24934,7 @@ Body:
     Name: Bacillus
     Type: Etc
     Buy: 1025
+    Sell: 260
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24900,6 +24943,7 @@ Body:
     Name: Burning Horseshoe
     Type: Etc
     Buy: 823
+    Sell: 210
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24908,6 +24952,7 @@ Body:
     Name: Honey Pot
     Type: Etc
     Buy: 622
+    Sell: 160
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24916,6 +24961,7 @@ Body:
     Name: Burning Hair
     Type: Etc
     Buy: 974
+    Sell: 245
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24924,6 +24970,7 @@ Body:
     Name: Dragon Skin
     Type: Etc
     Buy: 1025
+    Sell: 260
     Weight: 10
     Flags:
       BuyingStore: true
@@ -24948,6 +24995,7 @@ Body:
     Name: Large Jellopy
     Type: Etc
     Buy: 840
+    Sell: 210
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25562,6 +25610,7 @@ Body:
     Name: Black Cat Doll
     Type: Etc
     Buy: 1440
+    Sell: 360
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25570,6 +25619,7 @@ Body:
     Name: Old Manteau
     Type: Etc
     Buy: 1050
+    Sell: 265
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25578,6 +25628,7 @@ Body:
     Name: Rusty Kitchen Knife
     Type: Etc
     Buy: 1780
+    Sell: 445
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25586,6 +25637,7 @@ Body:
     Name: Helm of Dullahan
     Type: Etc
     Buy: 1350
+    Sell: 340
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25610,6 +25662,7 @@ Body:
     Name: Hung Doll
     Type: Etc
     Buy: 1020
+    Sell: 255
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25618,6 +25671,7 @@ Body:
     Name: Needle Packet
     Type: Etc
     Buy: 832
+    Sell: 210
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25626,6 +25680,7 @@ Body:
     Name: Bat Cage
     Type: Etc
     Buy: 880
+    Sell: 220
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25634,6 +25689,7 @@ Body:
     Name: Broken Needle
     Type: Etc
     Buy: 690
+    Sell: 175
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25642,6 +25698,7 @@ Body:
     Name: Red Muffler
     Type: Etc
     Buy: 660
+    Sell: 165
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25666,6 +25723,7 @@ Body:
     Name: Striped Sock
     Type: Etc
     Buy: 920
+    Sell: 230
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25682,6 +25740,7 @@ Body:
     Name: Tangled Chains
     Type: Etc
     Buy: 740
+    Sell: 185
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25698,6 +25757,7 @@ Body:
     Name: Contorted Self-Portrait
     Type: Etc
     Buy: 2032
+    Sell: 510
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25931,6 +25991,7 @@ Body:
     Name: Cat's Eye
     Type: Etc
     Buy: 954
+    Sell: 240
     Weight: 10
     Flags:
       BuyingStore: true
@@ -25971,6 +26032,7 @@ Body:
     Name: Little Ghost Doll
     Type: Etc
     Buy: 1210
+    Sell: 305
     Weight: 10
     Flags:
       BuyingStore: true
@@ -26211,6 +26273,7 @@ Body:
     Name: Tassel
     Type: Etc
     Buy: 798
+    Sell: 200
     Weight: 10
     Flags:
       BuyingStore: true
@@ -26380,6 +26443,7 @@ Body:
     Name: Used Iron Plate
     Type: Etc
     Buy: 1024
+    Sell: 256
     Weight: 10
     Flags:
       BuyingStore: true
@@ -26724,6 +26788,7 @@ Body:
     Name: Crest Piece
     Type: Etc
     Buy: 5000
+    Sell: 1250
     Weight: 10
     Flags:
       BuyingStore: true
@@ -26732,6 +26797,7 @@ Body:
     Name: Crest Piece
     Type: Etc
     Buy: 5000
+    Sell: 1250
     Weight: 10
     Flags:
       BuyingStore: true
@@ -26740,6 +26806,7 @@ Body:
     Name: Crest Piece
     Type: Etc
     Buy: 5000
+    Sell: 1250
     Weight: 10
     Flags:
       BuyingStore: true
@@ -26748,6 +26815,7 @@ Body:
     Name: Crest Piece
     Type: Etc
     Buy: 5000
+    Sell: 1250
     Weight: 10
     Flags:
       BuyingStore: true

@@ -2496,6 +2496,8 @@ void mob_setdropitem_option( item& item, const std::shared_ptr<s_mob_drop>& mobd
 
 	if (group != nullptr) {
 		group->apply( item );
+	} else {
+		itemdb_apply_random_options_by_type( item );
 	}
 }
 
@@ -2599,6 +2601,14 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 	sd = map_charid2sd(dlist->first_charid);
 	if( sd == nullptr ) sd = map_charid2sd(dlist->second_charid);
 	if( sd == nullptr ) sd = map_charid2sd(dlist->third_charid);
+
+	item_data* drop_item = itemdb_search(ditem->item_data.nameid);
+	if (sd != nullptr && drop_item != nullptr && drop_item->type == IT_CARD) {
+		char message[256];
+		snprintf(message, sizeof(message), "[Card Drop] %s won %ux %s from %s.", sd->status.name, static_cast<unsigned int>(ditem->item_data.amount), drop_item->ename.c_str(), md->name);
+		pc_global_announce(message);
+	}
+
 	test_autoloot = sd 
 		&& (drop_rate <= sd->state.autoloot || pc_isautolooting(sd, ditem->item_data.nameid))
 		&& (flag ? ((battle_config.homunculus_autoloot ? (battle_config.hom_idle_no_share == 0 || !pc_isidle_hom(sd)) : 0) || (battle_config.mercenary_autoloot ? (battle_config.mer_idle_no_share == 0 || !pc_isidle_mer(sd)) : 0)) :
@@ -2610,7 +2620,7 @@ static void mob_item_drop(mob_data *md, std::shared_ptr<s_item_drop_list>& dlist
 	if( test_autoloot ) {	//Autoloot.
 		struct party_data *p = party_search(sd->status.party_id);
 
-		if ((itemdb_search(ditem->item_data.nameid))->flag.broadcast &&
+		if (drop_item->flag.broadcast &&
 			(!p || !(p->party.item & 2)) // Somehow, if party's pickup distribution is 'Even Share', no announcemet
 			)
 			intif_broadcast_obtain_special_item(sd, ditem->item_data.nameid, md->mob_id, ITEMOBTAIN_TYPE_MONSTER_ITEM);
@@ -3468,6 +3478,10 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 
 		clif_mvp_effect( *mvp_sd );
 
+		char mvp_message[256];
+		snprintf(mvp_message, sizeof(mvp_message), "[MVP] %s killed %s in %s.", mvp_sd->status.name, md->name, map_getmapdata(m)->name);
+		pc_global_announce(mvp_message);
+
 		//mapflag: noexp check [Lorky]
 		if( md->db->mexp > 0 && !( map_getmapflag( m, MF_NOBASEEXP ) || type&2 ) ){
 			log_mvp_exp = md->db->mexp;
@@ -3547,6 +3561,12 @@ int32 mob_dead(mob_data *md, block_list *src, int32 type)
 				if((temp = pc_additem(mvp_sd,&item,1,LOG_TYPE_PICKDROP_PLAYER)) != 0) {
 					clif_additem(mvp_sd,0,0,temp);
 					map_addflooritem(&item,1,mvp_sd->m,mvp_sd->x,mvp_sd->y,mvp_sd->status.char_id,(second_sd?second_sd->status.char_id:0),(third_sd?third_sd->status.char_id:0),1,0,true,DIR_CENTER);
+				}
+
+				if (i_data->type == IT_CARD) {
+					char card_message[256];
+					snprintf(card_message, sizeof(card_message), "[Card Drop] %s won 1x %s from %s.", mvp_sd->status.name, i_data->ename.c_str(), md->name);
+					pc_global_announce(card_message);
 				}
 
 				if (i_data->flag.broadcast)

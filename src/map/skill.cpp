@@ -13292,6 +13292,9 @@ bool skill_produce_mix(map_session_data *sd, uint16 skill_id, t_itemid nameid, i
 			}
 		}
 
+		if (equip)
+			itemdb_apply_random_options_by_type(tmp_item);
+
 //		if(log_config.produce > 0)
 //			log_produce(sd,nameid,slot1,slot2,slot3,1);
 //TODO update PICKLOG

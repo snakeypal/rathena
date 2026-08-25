@@ -65,6 +65,7 @@ class MapGuild;
 #define ATTENDANCE_DATE_VAR "#AttendanceDate"
 #define ATTENDANCE_COUNT_VAR "#AttendanceCounter"
 #define ACHIEVEMENTLEVEL "AchievementLevel"
+#define GLOBAL_ANNOUNCE_VAR "#global_announce"
 
 //Total number of classes (for data storage)
 #define CLASS_COUNT (JOB_MAX - JOB_NOVICE_HIGH + JOB_MAX_BASIC)
@@ -400,7 +401,7 @@ public:
 		uint32 arrow_atk : 1;
 		uint32 gangsterparadise : 1;
 		uint32 rest : 1;
-		uint32 storage_flag : 3; //0: closed, 1: Normal Storage open, 2: guild storage open [Skotlex], 3: Premium Storage
+		uint32 storage_flag : 3; //0: closed, 1: Normal Storage, 2: Guild Storage, 3: Premium Storage, 4: Collection Storage
 		uint32 snovice_dead_flag : 1; //Explosion spirits on death: 0 off, 1 used.
 		uint32 abra_flag : 2; // Abracadabra bugfix by Aru
 		uint32 autocast : 1; // Autospell flag [Inkfish]
@@ -488,7 +489,7 @@ public:
 	struct mmo_charstatus status;
 
 	// Item Storages
-	struct s_storage storage, premiumStorage;
+	struct s_storage storage, premiumStorage, collectionStorage;
 	struct s_storage inventory;
 	struct s_storage cart;
 
@@ -897,6 +898,10 @@ public:
 		struct linkdb_node *head; ///< Bonus script head node. data: struct s_bonus_script_entry *entry, key: (intptr_t)entry
 		uint16 count;
 	} bonus_script;
+
+	std::vector<uint16> collection_completed;
+	bool collection_loaded;
+	uint16 collection_storage_id;
 
 	/* Expiration Timer ID */
 	int32 expiration_tid;
@@ -1590,6 +1595,8 @@ bool pc_setregistry_str(map_session_data *sd, int64 reg, const char *val);
 
 bool pc_setreg2(map_session_data *sd, const char *reg, int64 val);
 int64 pc_readreg2( const map_session_data* sd, const char *reg);
+bool pc_global_announce_enabled(const map_session_data* sd);
+void pc_global_announce(const char* message, int32 type = BC_DEFAULT);
 
 bool pc_addeventtimer(map_session_data *sd,int32 tick,const char *name);
 bool pc_deleventtimer(map_session_data *sd,const char *name);

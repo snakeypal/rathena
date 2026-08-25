@@ -1,34 +1,275 @@
+function	script	F_autobuff_support	{
+	.@item_id = 4001;
+	.@title$ = "[Auto Buff Configuration]";
+	if (#aa_support_initialized == 0) {
+		set #aa_support_initialized, 1;
+		set #aa_support_follow, 1;
+		set #aa_support_target_mode, 0;
+		set #aa_support_resurrection, 1;
+		set #aa_support_pm_commands, 1;
+		set #aa_support_heal_priority, 1;
+	}
+
+main_menu:
+	mes .@title$;
+	if (rentalcountitem(.@item_id) == 0) {
+		mes "You need the rental support item to use this feature.";
+		close;
+	}
+
+	menu	(aa_getautoattackint(24,0) ? "[Stop]" : "[Start]"),start_stop,
+			"[Configuration]",config_menu,
+			"[Cancel]",close_menu;
+
+start_stop:
+	if (aa_getautoattackint(24,0)) {
+		aa_setautoattack("24;0");
+		close;
+	}
+	goto follow_target_menu;
+
+config_menu:
+	clear;
+	mes .@title$;
+	mes "--- Current configuration ---";
+	mes "Target: " + (#aa_support_target_mode ? "^00AA00full party^000000" : "^00AA00followed player^000000");
+	mes "Resurrection: " + (#aa_support_resurrection ? "^00AA00ON^000000" : "^FF0000OFF^000000");
+	mes "PM orders: " + (#aa_support_pm_commands ? "^00AA00ON^000000" : "^FF0000OFF^000000");
+	mes "Priority: " + (#aa_support_heal_priority ? "^00AA00heal before buff^000000" : "^FF0000buff before heal^000000");
+
+	menu	"Return",main_menu,
+			"~ Regeneration",regeneration_menu,
+			"~ Buff Skills",buffskills_menu,
+			"~ Buff Items",buffitems_menu,
+			"~ Follow",follow_menu,
+			"~ Resurrection",resurrection_menu,
+			"~ PM orders",pm_menu,
+			"~ Party",party_menu,
+			"~ Priority",priority_menu,
+			"~ Return to save point",savepoint_menu,
+			"~ Token of Siegfried",token_menu,
+			"~ Reset all",reset_all;
+
+regeneration_menu:
+	clear;
+	mes "[Regeneration]";
+	mes "--- Current configuration ---";
+	mes "Self potion: configured in AutoAttack potion settings.";
+	mes "Self heal: configured in AutoAttack heal settings.";
+	mes "Support fallback Heal: ^00AA00ON^000000 at HP < 85% when no heal rule is configured.";
+	mes "Priority: " + (#aa_support_heal_priority ? "^00AA00heal before buff^000000" : "^FF0000buff before heal^000000");
+	next;
+	goto priority_menu;
+
+buffskills_menu:
+	clear;
+	mes "[Buff Skills]";
+	mes "--- Current configuration ---";
+	mes "Toggle learned High Priest support skills one by one.";
+	mes aa_getautoattackstring(3,0);
+
+	setarray .@skill_id[0],34,29,66,73,361,74,75;
+	setarray .@skill_name$[0],"Blessing","Increase AGI","Impositio Manus","Kyrie Eleison","Assumptio","Magnificat","Gloria";
+	.@menu$ = "[Cancel]:";
+	.@count = 0;
+	for (.@i = 0; .@i < getarraysize(.@skill_id); ++.@i) {
+		if (getskilllv(.@skill_id[.@i]) == 0)
+			continue;
+		.@shown_id[.@count] = .@skill_id[.@i];
+		.@shown_name$[.@count] = .@skill_name$[.@i];
+		.@state = .@skill_menu_state[.@skill_id[.@i]];
+		.@menu$ += (.@state ? "^00AA00(ON)^000000 " : "^FF0000(OFF)^000000 ") + .@skill_name$[.@i] + " - Lv " + getskilllv(.@skill_id[.@i]) + ":";
+		.@count++;
+	}
+
+	if (.@count == 0) {
+		mes "No supported buff skills learned.";
+		next;
+		goto config_menu;
+	}
+
+	.@choice = select(.@menu$) - 2;
+	if (.@choice < 0)
+		goto config_menu;
+
+	.@skill = .@shown_id[.@choice];
+	if (.@skill_menu_state[.@skill]) {
+		aa_setautoattack("3;0;" + .@skill + ";0");
+	}
+	else {
+		.@lv = getskilllv(.@skill);
+		aa_setautoattack("3;1;" + .@skill + ";" + .@lv);
+	}
+	goto buffskills_menu;
+
+buffitems_menu:
+	clear;
+	mes "[Buff Items]";
+	mes "--- Current configuration ---";
+	mes "Buff item support uses the same AutoAttack buff item configuration.";
+	mes "Use the AutoAttack item config for now; enabled items are used on self while support mode runs.";
+	next;
+	goto config_menu;
+
+follow_menu:
+	clear;
+	mes "[Follow]";
+	mes "--- Current configuration ---";
+	mes "Target mode: " + (#aa_support_target_mode ? "^00AA00full party^000000" : "^00AA00followed player^000000");
+	mes "Following: " + (#aa_support_follow ? "^00AA00Automatic^000000" : "^FF0000OFF^000000");
+	menu	"Change player to follow",follow_target_menu,
+			(#aa_support_follow ? "^00AA00(ON)^000000 Follow target" : "^FF0000(OFF)^000000 Follow target"),follow_toggle,
+			"Return",config_menu;
+
+follow_toggle:
+	aa_setautoattack("29;" + (#aa_support_follow ? 0 : 1));
+	goto follow_menu;
+
+follow_target_menu:
+	clear;
+	mes "[Follow]";
+	mes "Choose the party member to follow/support.";
+	if (getcharid(1) == 0) {
+		mes "You need to be in a party.";
+		close;
+	}
+
+	getpartymember getcharid(1), 0;
+	getpartymember getcharid(1), 1;
+	getpartymember getcharid(1), 2;
+
+	.@menu$ = "[Cancel]:";
+	.@count = 0;
+	for (.@i = 0; .@i < $@partymembercount; ++.@i) {
+		if ($@partymembername$[.@i] == strcharinfo(0))
+			continue;
+		if (isloggedin($@partymemberaid[.@i], $@partymembercid[.@i]) == 0)
+			continue;
+		.@name$[.@count] = $@partymembername$[.@i];
+		.@menu$ += $@partymembername$[.@i] + ":";
+		.@count++;
+	}
+
+	if (.@count == 0) {
+		mes "No online party member found.";
+		close;
+	}
+
+	.@choice = select(.@menu$) - 2;
+	if (.@choice < 0)
+		goto main_menu;
+
+	if (aa_setsupport(.@name$[.@choice], #aa_support_follow ? 1 : 0)) {
+		autoattack_fromitem(.@item_id);
+		dispbottom "Support target: " + .@name$[.@choice];
+	}
+	close;
+
+resurrection_menu:
+	clear;
+	mes "[Resurrection]";
+	mes "--- Current configuration ---";
+	mes "Automatic Resurrection: " + (#aa_support_resurrection ? "^00AA00ON^000000" : "^FF0000OFF^000000");
+	menu	(#aa_support_resurrection ? "^00AA00(ON)^000000 Resurrection" : "^FF0000(OFF)^000000 Resurrection"),toggle_res,
+			"Return",config_menu;
+
+toggle_res:
+	aa_setautoattack("26;" + (#aa_support_resurrection ? 0 : 1));
+	goto resurrection_menu;
+
+pm_menu:
+	clear;
+	mes "[PM orders]";
+	mes "--- Current configuration ---";
+	mes "PM orders: " + (#aa_support_pm_commands ? "^00AA00ON^000000" : "^FF0000OFF^000000");
+	menu	(#aa_support_pm_commands ? "^00AA00(ON)^000000 PM orders" : "^FF0000(OFF)^000000 PM orders"),toggle_pm,
+			"Return",config_menu;
+
+toggle_pm:
+	aa_setautoattack("27;" + (#aa_support_pm_commands ? 0 : 1));
+	goto pm_menu;
+
+party_menu:
+	clear;
+	mes "[Party]";
+	mes "--- Current configuration ---";
+	mes "Buff target: " + (#aa_support_target_mode ? "^00AA00everyone in party^000000" : "^00AA00followed player only^000000");
+	menu	(#aa_support_target_mode == 0 ? "^00AA00(ON)^000000 Buff only followed player" : "^FF0000(OFF)^000000 Buff only followed player"),target_follow,
+			(#aa_support_target_mode ? "^00AA00(ON)^000000 Buff everyone in party" : "^FF0000(OFF)^000000 Buff everyone in party"),target_party,
+			"Return",config_menu;
+
+target_follow:
+	aa_setautoattack("25;0");
+	goto party_menu;
+
+target_party:
+	aa_setautoattack("25;1");
+	goto party_menu;
+
+priority_menu:
+	clear;
+	mes "[Priority]";
+	mes "--- Current configuration ---";
+	mes "Heal priority: " + (#aa_support_heal_priority ? "^00AA00ON^000000" : "^FF0000OFF^000000");
+	menu	(#aa_support_heal_priority ? "^00AA00(ON)^000000 Heal before buff" : "^FF0000(OFF)^000000 Heal before buff"),priority_heal,
+			(#aa_support_heal_priority == 0 ? "^00AA00(ON)^000000 Buff before heal" : "^FF0000(OFF)^000000 Buff before heal"),priority_buff,
+			"Return",config_menu;
+
+priority_heal:
+	aa_setautoattack("28;1");
+	goto priority_menu;
+
+priority_buff:
+	aa_setautoattack("28;0");
+	goto priority_menu;
+
+savepoint_menu:
+	clear;
+	mes "[Return to save point]";
+	mes "--- Current configuration ---";
+	mes (aa_getautoattackint(9,0) ? "^00AA00(ON)^000000 Return to save point" : "^FF0000(OFF)^000000 Return to save point");
+	menu	(aa_getautoattackint(9,0) ? "^00AA00(ON)^000000 Return to save point" : "^FF0000(OFF)^000000 Return to save point"),toggle_savepoint,
+			"Return",config_menu;
+
+toggle_savepoint:
+	aa_setautoattack("9;" + (aa_getautoattackint(9,0) ? 0 : 1));
+	goto savepoint_menu;
+
+token_menu:
+	clear;
+	mes "[Token of Siegfried]";
+	mes "--- Current configuration ---";
+	mes (aa_getautoattackint(11,0) ? "^00AA00(ON)^000000 Token of Siegfried" : "^FF0000(OFF)^000000 Token of Siegfried");
+	menu	(aa_getautoattackint(11,0) ? "^00AA00(ON)^000000 Token of Siegfried" : "^FF0000(OFF)^000000 Token of Siegfried"),toggle_token,
+			"Return",config_menu;
+
+toggle_token:
+	aa_setautoattack("11;" + (aa_getautoattackint(11,0) ? 0 : 1));
+	goto token_menu;
+
+reset_all:
+	clear;
+	mes "[Reset all]";
+	if (select("Reset support and autoattack settings", "Cancel") == 1) {
+		aa_setautoattack("10;0");
+		aa_setautoattack("24;0");
+		set #aa_support_target_mode, 0;
+		set #aa_support_resurrection, 1;
+		set #aa_support_pm_commands, 1;
+		set #aa_support_heal_priority, 1;
+	}
+	goto config_menu;
+
+close_menu:
+	close;
+}
+
 -	script	autobuff_support	-1,{
 OnInit:
 	bindatcmd "autobuff", strnpcinfo(3) + "::OnCommand", 99, 99;
-	bindatcmd "support", strnpcinfo(3) + "::OnCommand", 99, 99;
 	end;
 
 OnCommand:
-	if (.@atcmd_numparameters < 1) {
-		message strcharinfo(0), "Usage: @autobuff <party member name> [nofollow]";
-		message strcharinfo(0), "Usage: @autobuff off";
-		end;
-	}
-
-	.@cmd$ = strtolower(.@atcmd_parameters$[0]);
-
-	if (.@cmd$ == "off") {
-		aa_setautoattack("24;0");
-		end;
-	}
-
-	.@name$ = .@atcmd_parameters$[0];
-	for (.@i = 1; .@i < .@atcmd_numparameters; ++.@i) {
-		if (strtolower(.@atcmd_parameters$[.@i]) == "nofollow")
-			.@nofollow = 1;
-		else
-			.@name$ += " " + .@atcmd_parameters$[.@i];
-	}
-
-	if (!aa_setsupport(.@name$, !.@nofollow))
-		end;
-
-	message strcharinfo(0), "Support target: " + .@name$ + (.@nofollow ? " (follow disabled)" : "");
+	callfunc "F_autobuff_support";
 	end;
 }

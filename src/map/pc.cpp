@@ -40,6 +40,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "collection.hpp"
 #include "date.hpp" // is_day_of_*()
 #include "duel.hpp"
 #include "elemental.hpp"
@@ -76,6 +77,31 @@ int32 pc_split_atoui(char* str, uint32* val, char sep, int32 max);
 static inline bool pc_attendance_rewarded_today( map_session_data* sd );
 
 #define PVP_CALCRANK_INTERVAL 1000	// PVP calculation interval
+
+bool pc_global_announce_enabled(const map_session_data* sd)
+{
+	nullpo_ret(sd);
+
+	// Default is enabled. Store disabled as 2 so an unset account variable remains ON.
+	return pc_readaccountreg(sd, add_str(GLOBAL_ANNOUNCE_VAR)) != 2;
+}
+
+void pc_global_announce(const char* message, int32 type)
+{
+	if (message == nullptr || message[0] == '\0')
+		return;
+
+	s_mapiterator* iter = mapit_getallusers();
+
+	for (map_session_data* pl_sd = (TBL_PC*)mapit_first(iter); mapit_exists(iter); pl_sd = (TBL_PC*)mapit_next(iter)) {
+		if (pl_sd == nullptr || !pc_global_announce_enabled(pl_sd))
+			continue;
+
+		clif_broadcast(pl_sd, message, strlen(message) + 1, type, SELF);
+	}
+
+	mapit_free(iter);
+}
 
 PlayerStatPointDatabase statpoint_db;
 
@@ -1366,7 +1392,11 @@ void pc_makesavestatus(map_session_data *sd) {
 		sd->status.clothes_color = 0;
 
 	if(!battle_config.save_body_style)
+#if PACKETVER >= 20231220 && !defined(PACKETVER_ZERO)
+		sd->status.body = sd->status.class_;
+#else
 		sd->status.body = 0;
+#endif
 
 	//Only copy the Cart/Peco/Falcon options, the rest are handled via
 	//status change load/saving. [Skotlex]
@@ -2121,7 +2151,11 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	sd->status.hair_color = cap_value(sd->status.hair_color,MIN_HAIR_COLOR,MAX_HAIR_COLOR);
 	sd->status.clothes_color = cap_value(sd->status.clothes_color,MIN_CLOTH_COLOR,MAX_CLOTH_COLOR);
 
+#if PACKETVER >= 20231220 && !defined(PACKETVER_ZERO)
+	if( sd->status.body <= 1 || !job_db.exists( sd->status.body ) ){
+#else
 	if( !job_db.exists( sd->status.body ) ){
+#endif
 		sd->status.body = sd->status.class_;
 	}
 
@@ -2137,6 +2171,9 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	sd->respawn_tid = INVALID_TIMER;
 	sd->tid_queue_active = INVALID_TIMER;
 	sd->macro_detect.timer = INVALID_TIMER;
+	sd->collection_loaded = false;
+	sd->collection_completed.clear();
+	sd->collection_storage_id = 0;
 
 	sd->skill_keep_using.tid = INVALID_TIMER;
 	sd->skill_keep_using.skill_id = 0;
@@ -2184,6 +2221,7 @@ bool pc_authok(map_session_data *sd, uint32 login_id2, time_t expiration_time, i
 	memset(&sd->cart, 0, sizeof(struct s_storage));
 	memset(&sd->storage, 0, sizeof(struct s_storage));
 	memset(&sd->premiumStorage, 0, sizeof(struct s_storage));
+	memset(&sd->collectionStorage, 0, sizeof(struct s_storage));
 	memset(&sd->equip_index, -1, sizeof(sd->equip_index));
 	memset(&sd->equip_switch_index, -1, sizeof(sd->equip_switch_index));
 
@@ -2530,6 +2568,12 @@ void pc_reg_received(map_session_data *sd)
 	sd->aa.support_mode = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_mode")));
 	sd->aa.support_follow = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_follow")));
 	sd->aa.support_target_char_id = static_cast<int>(pc_readaccountreg(sd, add_str("#aa_support_target")));
+	sd->aa.support_target_mode = static_cast<uint8>(pc_readaccountreg(sd, add_str("#aa_support_target_mode")));
+	if (sd->aa.support_target_mode > 1)
+		sd->aa.support_target_mode = 0;
+	sd->aa.support_resurrection = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_resurrection")));
+	sd->aa.support_pm_commands = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_pm_commands")));
+	sd->aa.support_heal_priority = static_cast<bool>(pc_readaccountreg(sd, add_str("#aa_support_heal_priority")));
 
 	channel_autojoin(sd);
 }

@@ -133,6 +133,7 @@ Body:
     Name: Blue Potion
     Type: Healing
     Buy: 5000
+    Sell: 1250
     Weight: 150
     Script: |
       itemheal 0,rand(40,60);
@@ -305,6 +306,7 @@ Body:
     Name: Mastela Fruit
     Type: Healing
     Buy: 8500
+    Sell: 2125
     Weight: 30
     Flags:
       BuyingStore: true
@@ -340,6 +342,7 @@ Body:
     Name: Royal Jelly
     Type: Healing
     Buy: 7000
+    Sell: 1750
     Weight: 150
     Flags:
       BuyingStore: true
@@ -446,6 +449,7 @@ Body:
     Name: Pet Food
     Type: Healing
     Buy: 1000
+    Sell: 250
     Weight: 10
     Flags:
       BuyingStore: true
@@ -456,6 +460,7 @@ Body:
     Name: Well-baked Cookie
     Type: Healing
     Buy: 1000
+    Sell: 250
     Weight: 30
     Flags:
       BuyingStore: true
@@ -466,6 +471,7 @@ Body:
     Name: Piece of Cake
     Type: Healing
     Buy: 3000
+    Sell: 750
     Weight: 100
     Flags:
       BuyingStore: true
@@ -1122,6 +1128,7 @@ Body:
     Name: Anodyne
     Type: DelayConsume
     Buy: 2000
+    Sell: 500
     Weight: 100
     Flags:
       BuyingStore: true
@@ -1178,6 +1185,7 @@ Body:
     Name: Yggdrasil Leaf
     Type: DelayConsume
     Buy: 12000
+    Sell: 1000
     Weight: 100
     Flags:
       BuyingStore: true
@@ -4581,6 +4589,7 @@ Body:
     Name: Level 3 Heal
     Type: DelayConsume
     Buy: 2000
+    Sell: 500
     Weight: 10
     Flags:
       BuyingStore: true
@@ -5940,6 +5949,7 @@ Body:
     Name: Professional Cooking Kit
     Type: Usable
     Buy: 2000
+    Sell: 500
     Weight: 50
     Flags:
       BuyingStore: true
@@ -5950,6 +5960,7 @@ Body:
     Name: Royal Cooking Kit
     Type: Usable
     Buy: 5000
+    Sell: 1250
     Weight: 70
     Flags:
       BuyingStore: true

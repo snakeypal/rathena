@@ -36,6 +36,7 @@
 #include "chrif.hpp"
 #include "clan.hpp"
 #include "clif.hpp"
+#include "collection.hpp"
 #include "elemental.hpp"
 #include "guild.hpp"
 #include "homunculus.hpp"
@@ -9838,6 +9839,10 @@ void clif_refresh_storagewindow(map_session_data *sd) {
 		clif_storagelist(sd, sd->premiumStorage.u.items_storage, ARRAYLENGTH(sd->premiumStorage.u.items_storage), storage_getName(sd->premiumStorage.stor_id));
 		clif_updatestorageamount(*sd, sd->premiumStorage.amount, sd->premiumStorage.max_amount);
 	}
+	if (sd->state.storage_flag == 4) {
+		clif_storagelist(sd, sd->collectionStorage.u.items_storage, ARRAYLENGTH(sd->collectionStorage.u.items_storage), "Collection");
+		clif_updatestorageamount(*sd, sd->collectionStorage.amount, sd->collectionStorage.max_amount);
+	}
 }
 
 // refresh the client's screen, getting rid of any effects
@@ -11968,6 +11973,11 @@ void clif_parse_WisMessage(int32 fd, map_session_data* sd)
 		return;
 	}
 
+	if (aa_support_parse_pm(dstsd, sd, message)) {
+		clif_wis_end( *sd, ACKWHISPER_SUCCESS );
+		return;
+	}
+
 	if (pc_get_group_level(sd) <= pc_get_group_level(dstsd)) {
 		// if player ignores the source character
 		ARR_FIND(0, MAX_IGNORE_LIST, i, dstsd->ignore[i].name[0] == '\0' || strcmp(dstsd->ignore[i].name, sd->status.name) == 0);
@@ -13651,6 +13661,8 @@ void clif_parse_MoveToKafra(int32 fd, map_session_data *sd)
 		storage_guild_storageadd(sd, item_index, item_amount);
 	else if (sd->state.storage_flag == 3)
 		storage_storageadd(sd, &sd->premiumStorage, item_index, item_amount);
+	else if (sd->state.storage_flag == 4)
+		collection_storage_add(sd, item_index, item_amount);
 }
 
 
@@ -13673,6 +13685,8 @@ void clif_parse_MoveFromKafra(int32 fd,map_session_data *sd)
 		storage_guild_storageget(sd, item_index, item_amount);
 	else if(sd->state.storage_flag == 3)
 		storage_storageget(sd, &sd->premiumStorage, item_index, item_amount);
+	else if(sd->state.storage_flag == 4)
+		collection_storage_get(sd, item_index, item_amount);
 }
 
 
@@ -13700,6 +13714,8 @@ void clif_parse_MoveToKafraFromCart(int32 fd, map_session_data *sd){
 		storage_guild_storageaddfromcart( sd, idx, p->amount );
 	else if (sd->state.storage_flag == 3)
 		storage_storageaddfromcart( sd, &sd->premiumStorage, idx, p->amount );
+	else if (sd->state.storage_flag == 4)
+		collection_storage_addfromcart( sd, idx, p->amount );
 }
 
 
@@ -13727,6 +13743,8 @@ void clif_parse_MoveFromKafraToCart(int32 fd, map_session_data *sd){
 		storage_guild_storagegettocart( sd, idx, p->amount );
 	else if (sd->state.storage_flag == 3)
 		storage_storagegettocart( sd, &sd->premiumStorage, idx, p->amount );
+	else if (sd->state.storage_flag == 4)
+		collection_storage_gettocart( sd, idx, p->amount );
 }
 
 
@@ -13741,6 +13759,8 @@ void clif_parse_CloseKafra(int32 fd, map_session_data *sd)
 		storage_guild_storageclose(sd);
 	else if( sd->state.storage_flag == 3 )
 		storage_premiumStorage_close(sd);
+	else if( sd->state.storage_flag == 4 )
+		collection_storage_close(sd);
 }
 
 
@@ -25097,6 +25117,9 @@ void clif_parse_itempackage_select( int32 fd, map_session_data* sd ){
 				// New random options on each iteration
 				if( entry.second->randomOptionGroup != nullptr ){
 					entry.second->randomOptionGroup->apply( item );
+				}else{
+					memset( item.option, 0, sizeof( item.option ) );
+					itemdb_apply_random_options_by_type( item );
 				}
 
 				pc_additem( sd, &item, 1, LOG_TYPE_PACKAGE );
@@ -25104,6 +25127,8 @@ void clif_parse_itempackage_select( int32 fd, map_session_data* sd ){
 		}else{
 			if( entry.second->randomOptionGroup != nullptr ){
 				entry.second->randomOptionGroup->apply( item );
+			}else{
+				itemdb_apply_random_options_by_type( item );
 			}
 
 			pc_additem( sd, &item, entry.second->amount, LOG_TYPE_PACKAGE );
@@ -25665,6 +25690,8 @@ void clif_parse_MoveFromKafraFav( int32 fd, map_session_data* sd ){
 		storage_guild_storageget( sd, item_index, item_amount, true );
 	}else if( sd->state.storage_flag == 3 ){
 		storage_storageget( sd, &sd->premiumStorage, item_index, item_amount, true );
+	}else if( sd->state.storage_flag == 4 ){
+		collection_storage_get( sd, item_index, item_amount, true );
 	}
 #endif
 }

@@ -96,8 +96,10 @@ main_menu:
 		case 1:
 			if(aa_getstate())
 				sc_end SC_AUTOATTACK;
-			else
+			else {
+				aa_setautoattack("24;0");
 				autoattack_fromitem(.@aa_item_id);
+			}
 			break;
 		case 2:
 			goto(config_menu);

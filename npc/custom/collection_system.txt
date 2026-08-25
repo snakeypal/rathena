@@ -1,0 +1,67 @@
+// Collection System
+// Requirements and rewards are configured in db/collection.yml.
+
+prontera,150,180,4	script	Collection Keeper	4_F_KAFRA1,{
+	mes "[Collection]";
+	mes "Choose an option.";
+	next;
+
+	switch (select("Deposit:Check Collection Stats:Cancel")) {
+	case 1:
+		close2;
+
+		if (!collection_open(0))
+			dispbottom "Unable to open collection storage.";
+
+		end;
+	case 2:
+		callsub S_Stats;
+		close;
+	default:
+		close;
+	}
+
+S_Stats:
+	.@count = collection_count();
+
+	if (.@count <= 0) {
+		mes "[Collection]";
+		mes "No collection items are configured.";
+		return;
+	}
+
+	.@i = 0;
+
+	while (.@i < .@count) {
+		clear;
+		mes "[Collection]";
+		mes "Collection Stats";
+
+		.@shown = 0;
+
+		while (.@shown < 8 && .@i < .@count) {
+			.@collection_id = collection_id(.@i);
+			.@item_count = collection_item_count(.@collection_id);
+
+			for (.@j = 0; .@j < .@item_count; .@j++) {
+				.@required = collection_item_required(.@collection_id, .@j);
+				.@deposited = collection_item_deposited(.@collection_id, .@j);
+				.@done = .@deposited >= .@required;
+				.@reward$ = collection_reward(.@collection_id);
+
+				mes (.@done ? "^00AA00" : "^000000") + collection_item_name(.@collection_id, .@j) + " x" + .@required + " (" + .@deposited + "/" + .@required + ")^000000";
+
+				if (.@reward$ != "")
+					mes "  Reward: " + .@reward$;
+			}
+
+			.@shown++;
+			.@i++;
+		}
+
+		if (.@i >= .@count)
+			return;
+
+		next;
+	}
+}

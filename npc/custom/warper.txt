@@ -17,7 +17,7 @@
 //============================================================
 
 -	script	Warper	-1,{
-function Go; function Disp; function Pick; function Restrict;
+function Go; function Disp; function Pick; function Restrict; function AddMenu; function GuildFee; function IsGuildDungeon;
 
 // --------------------------------------------------
 //	Main Menu:
@@ -29,13 +29,15 @@ menu	"Last Warp ^777777["+lastwarp$+"]^000000",-,
     	" ~ Dungeons",Dungeons,
     	" ~ Guild Castles",Castles,
     	" ~ Guild Dungeons",Guild_Dungeons,
-    	" ~ Instances",Instances,
-    	" ~ Special Areas",Special;
+	" ~ Instances",Instances;
 
 	if (lastwarp$ == "")
 		message strcharinfo(0),"You haven't warped anywhere yet.";
-	else
+	else {
+		if (IsGuildDungeon(lastwarp$))
+			GuildFee();
 		warp lastwarp$,lastwarpx,lastwarpy;
+	}
 	end;
 
 // ------------------- Functions -------------------
@@ -70,12 +72,28 @@ function Go {
 	end;
 }
 function Disp {
+	deletearray @menu_pick[0],getarraysize(@menu_pick);
 	if (getargcount() < 3)
-		set @menu$, getarg(0);
+	{
+		explode(.@menu_item$,getarg(0),":");
+		set @menu$,"";
+		for (set .@i,0; .@i<getarraysize(.@menu_item$); set .@i,.@i+1) {
+			set .@select,.@i+1;
+			if (@warp_block & (1<<.@select))
+				continue;
+			set @menu$, @menu$+.@menu_item$[.@i]+":";
+			set @menu_pick[getarraysize(@menu_pick)],.@select;
+		}
+	}
 	else {
 		set @menu$,"";
-		for (set .@i,getarg(1); .@i<=getarg(2); set .@i,.@i+1)
+		for (set .@i,getarg(1); .@i<=getarg(2); set .@i,.@i+1) {
+			set .@select,.@i-getarg(1)+1;
+			if (@warp_block & (1<<.@select))
+				continue;
 			set @menu$, @menu$+getarg(0)+" "+.@i+":";
+			set @menu_pick[getarraysize(@menu_pick)],.@select;
+		}
 	}
 	return;
 }
@@ -91,6 +109,8 @@ function Pick {
 		}
 	}else{
 		set .@select, select(@menu$);
+		if (getarraysize(@menu_pick))
+			set .@select,@menu_pick[.@select-1];
 	}
 	if (getarg(0) == "") {
 		set .@i, .@select;
@@ -108,6 +128,31 @@ function Pick {
 	deletearray @c[0],getarraysize(@c);
 	@f = false; @d = false;
 	Go(.@map$,.@x,.@y);
+}
+function AddMenu {
+	if (!getarg(0))
+		return;
+	set @menu$, @menu$+getarg(1)+":";
+	set @menu_pick[getarraysize(@menu_pick)],getarg(2);
+	return;
+}
+function GuildFee {
+	.@Fee = 100000;
+	if (select("Warp for " + callfunc("F_InsertComma",.@Fee) + " Zeny:^777777Cancel^000000") == 2)
+		end;
+	if (Zeny < .@Fee) {
+		message strcharinfo(0), "Guild Dungeon warps cost " + callfunc("F_InsertComma",.@Fee) + " Zeny.";
+		end;
+	}
+	Zeny -= .@Fee;
+	message strcharinfo(0), "Paid " + callfunc("F_InsertComma",.@Fee) + " Zeny.";
+	return;
+}
+function IsGuildDungeon {
+	.@map$ = getarg(0);
+	if (compare(.@map$,"gld_dun") || compare(.@map$,"gld2_") || .@map$ == "arug_dun01" || .@map$ == "schg_dun01" || .@map$ == "teg_dun01" || .@map$ == "teg_dun02")
+		return 1;
+	return 0;
 }
 function Restrict {
 	.@type$ = getarg(0);
@@ -137,15 +182,27 @@ function Restrict {
 // --------------------------------------------------
 	Towns:
 // --------------------------------------------------
-menu	"Prontera",T1, "Alberta",T2, "Aldebaran",T3, "Amatsu",T4, "Ayothaya",T5,
-    	"Brasilis",T6, "Comodo",T7, "Dewata",T8, "Eclage",T9, "Einbech",T10,
-		"Einbroch",T11, "El Dicastes",T12, "Geffen",T13, "Hugel",T14, "Ice Castle",T15,
-		"Izlude",T16, "Jawaii",T17, "Juno",T18, "Kunlun",T19, "Lasagna",T20,
-		"Lighthalzen",T21, "Luoyang",T22, "Lutie",T23, "Malangdo",T24, "Malaya",T25,
-		"Manuk",T26, "Midgarts Expedition Camp",T27, "Mora",T28, "Morocc",T29, "Moscovia",T30,
-		"Nameless Island (Day)",T31, "Nameless Island (Night)",T32, "Niflheim",T33, "Payon",T34, "Rachel",T35,
-		"Rockridge",T36, "Special Security Area, Cor",T37, "Splendide",T38, "Thor Camp",T39, "Umbala",T40,
-		"Varmundt's Mansion",T41, "Veins",T42, "Verus Findspot",T43, "Wolf Village",T44;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(1,"Prontera",1); AddMenu(1,"Alberta",2); AddMenu(1,"Aldebaran",3); AddMenu(1,"Amatsu",4); AddMenu(1,"Ayothaya",5);
+AddMenu(checkre(0) || getnpcid(0,"Crewman_bra2"),"Brasilis",6); AddMenu(1,"Comodo",7); AddMenu(checkre(0),"Dewata",8); AddMenu(checkre(0),"Eclage",9); AddMenu(1,"Einbech",10);
+AddMenu(1,"Einbroch",11); AddMenu(checkre(0),"El Dicastes",12); AddMenu(1,"Geffen",13); AddMenu(1,"Hugel",14); AddMenu(checkre(0),"Ice Castle",15);
+AddMenu(1,"Izlude",16); AddMenu(1,"Jawaii",17); AddMenu(1,"Juno",18); AddMenu(1,"Kunlun",19); AddMenu(checkre(0),"Lasagna",20);
+AddMenu(1,"Lighthalzen",21); AddMenu(1,"Luoyang",22); AddMenu(1,"Lutie",23); AddMenu(checkre(0),"Malangdo",24); AddMenu(checkre(0),"Malaya",25);
+AddMenu(1,"Manuk",26); AddMenu(1,"Midgarts Expedition Camp",27); AddMenu(checkre(0),"Mora",28); AddMenu(1,"Morocc",29); AddMenu(1,"Moscovia",30);
+AddMenu(1,"Nameless Island (Day)",31); AddMenu(1,"Nameless Island (Night)",32); AddMenu(1,"Niflheim",33); AddMenu(1,"Payon",34); AddMenu(1,"Rachel",35);
+AddMenu(checkre(0),"Rockridge",36); AddMenu(checkre(0),"Special Security Area, Cor",37); AddMenu(1,"Splendide",38); AddMenu(1,"Thor Camp",39); AddMenu(1,"Umbala",40);
+AddMenu(checkre(0),"Varmundt's Mansion",41); AddMenu(1,"Veins",42); AddMenu(checkre(0),"Verus Findspot",43); AddMenu(checkre(0),"Wolf Village",44);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto T1; case 2: goto T2; case 3: goto T3; case 4: goto T4; case 5: goto T5; case 6: goto T6;
+case 7: goto T7; case 8: goto T8; case 9: goto T9; case 10: goto T10; case 11: goto T11; case 12: goto T12;
+case 13: goto T13; case 14: goto T14; case 15: goto T15; case 16: goto T16; case 17: goto T17; case 18: goto T18;
+case 19: goto T19; case 20: goto T20; case 21: goto T21; case 22: goto T22; case 23: goto T23; case 24: goto T24;
+case 25: goto T25; case 26: goto T26; case 27: goto T27; case 28: goto T28; case 29: goto T29; case 30: goto T30;
+case 31: goto T31; case 32: goto T32; case 33: goto T33; case 34: goto T34; case 35: goto T35; case 36: goto T36;
+case 37: goto T37; case 38: goto T38; case 39: goto T39; case 40: goto T40; case 41: goto T41; case 42: goto T42;
+case 43: goto T43; case 44: goto T44;
+}
 
 T1: Go("prontera",155,183);
 T2: Go("alberta",28,234);
@@ -210,17 +267,27 @@ T44: Restrict("RE");
 	Fields:
 // --------------------------------------------------
 @f = true;
-menu	"Amatsu Fields",F1, "Ayothaya Fields",F2, "Bifrost Fields", F3,
-    	"Brasilis Fields",F4, "Comodo Fields",F5, "Dewata Fields",F6,
-    	"Eclage Fields",F7, "Einbroch Fields",F8, "El Dicastes Fields",F9,
-    	"Frozen Scale Fields",F10, "Geffen Fields",F11, "Grey Wolf Forest",F12,
-		"Hugel Fields",F13, "Juno Fields",F14, "Kiwawa Desert",F15,
-		"Kunlun Fields",F16, "Lasagna Fields",F17, "Lighthalzen Fields",F18,
-		"Luoyang Field",F19, "Lutie Field",F20, "Malaya Fields",F21,
-		"Manuk Fields",F22, "Mjolnir Fields",F23, "Moscovia Fields",F24,
-		"Niflheim Fields",F25, "Payon Forests",F26, "Prontera Fields",F27,
-		"Rachel Fields",F28, "Sograt Deserts",F29, "Splendide Fields",F30,
-		"Umbala Fields",F31, "Veins Fields",F32;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(1,"Amatsu Fields",1); AddMenu(1,"Ayothaya Fields",2); AddMenu(checkre(0),"Bifrost Fields",3);
+AddMenu(checkre(0) || getnpcid(0,"Crewman_bra2"),"Brasilis Fields",4); AddMenu(1,"Comodo Fields",5); AddMenu(checkre(0),"Dewata Fields",6);
+AddMenu(checkre(0),"Eclage Fields",7); AddMenu(1,"Einbroch Fields",8); AddMenu(checkre(0),"El Dicastes Fields",9);
+AddMenu(checkre(0),"Frozen Scale Fields",10); AddMenu(1,"Geffen Fields",11); AddMenu(checkre(0),"Grey Wolf Forest",12);
+AddMenu(1,"Hugel Fields",13); AddMenu(1,"Juno Fields",14); AddMenu(checkre(0),"Kiwawa Desert",15);
+AddMenu(1,"Kunlun Fields",16); AddMenu(checkre(0),"Lasagna Fields",17); AddMenu(1,"Lighthalzen Fields",18);
+AddMenu(1,"Luoyang Field",19); AddMenu(1,"Lutie Field",20); AddMenu(checkre(0),"Malaya Fields",21);
+AddMenu(1,"Manuk Fields",22); AddMenu(1,"Mjolnir Fields",23); AddMenu(1,"Moscovia Fields",24);
+AddMenu(1,"Niflheim Fields",25); AddMenu(1,"Payon Forests",26); AddMenu(1,"Prontera Fields",27);
+AddMenu(1,"Rachel Fields",28); AddMenu(1,"Sograt Deserts",29); AddMenu(1,"Splendide Fields",30);
+AddMenu(1,"Umbala Fields",31); AddMenu(1,"Veins Fields",32);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto F1; case 2: goto F2; case 3: goto F3; case 4: goto F4; case 5: goto F5; case 6: goto F6;
+case 7: goto F7; case 8: goto F8; case 9: goto F9; case 10: goto F10; case 11: goto F11; case 12: goto F12;
+case 13: goto F13; case 14: goto F14; case 15: goto F15; case 16: goto F16; case 17: goto F17; case 18: goto F18;
+case 19: goto F19; case 20: goto F20; case 21: goto F21; case 22: goto F22; case 23: goto F23; case 24: goto F24;
+case 25: goto F25; case 26: goto F26; case 27: goto F27; case 28: goto F28; case 29: goto F29; case 30: goto F30;
+case 31: goto F31; case 32: goto F32;
+}
 
 F1: setarray @c[2],190,197;
 	Disp("Amatsu Field",1,1); Pick("ama_fild");
@@ -315,24 +382,37 @@ F32: Restrict("Pre-RE",5);
 	Dungeons:
 // --------------------------------------------------
 @d = true;
-menu	"Abandoned Lab Amicitia",D1, "Abyss Lakes",D2, "Amatsu Dungeon",D3,
-		"Anthell",D4, "Ayothaya Dungeon",D5, "Beach Dungeon",D6,
-		"Bifrost Tower",D7, "Bio Labs",D8, "Brasilis Dungeon",D9,
-		"Byalan Dungeon",D10, "Clock Tower",D11, "Coal Mines",D12,
-		"Culvert",D13, "Cursed Abbey",D14, "Dewata Dungeon",D15,
-		"Einbroch Dungeon",D16, "Flame Basin",D17, "Gefenia",D18,
-		"Geffen Dungeon",D19, "Glast Heim",D20, "Hidden Dungeon",D21,
-		"Ice Dungeon",D22, "Illusion Dungeon",D23, "Issgard Dungeon",D24,
-		"Juperos",D25, "Kiel Dungeon",D26, "Kunlun Dungeon",D27,
-		"Lasagna Dungeon",D28, "Luoyang Dungeon",D29, "Magma Dungeon",D30,
-		"Malangdo Dungeon",D31, "Moscovia Dungeon",D32, "Nidhogg's Dungeon",D33,
-		"Niflheim Dungeon",D34, "Odin Temple",D35, "Orc Dungeon",D36,
-		"Oz Labyrinth Dungeon",D37, "Payon Dungeon",D38, "Prontera Underground",D39,
-		"Pyramids",D40, "Rachel Sanctuary",D41, "Rock Ridge Dungeon",D42,
-		"Rudus Dungeon",D43, "Scaraba Hole",D44, "Sphinx",D45,
-		"Sunken Ship",D46, "Thanatos Tower",D47, "Thor Volcano",D48,
-		"Toy Factory",D49, "Turtle Dungeon",D50, "Umbala Dungeon",D51,
-		"Varmundt's Dungeon",D52, "Verus Area",D53;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(checkre(0),"Abandoned Lab Amicitia",1); AddMenu(1,"Abyss Lakes",2); AddMenu(1,"Amatsu Dungeon",3);
+AddMenu(1,"Anthell",4); AddMenu(1,"Ayothaya Dungeon",5); AddMenu(1,"Beach Dungeon",6);
+AddMenu(checkre(0),"Bifrost Tower",7); AddMenu(1,"Bio Labs",8); AddMenu(checkre(0) || getnpcid(0,"Crewman_bra2"),"Brasilis Dungeon",9);
+AddMenu(1,"Byalan Dungeon",10); AddMenu(1,"Clock Tower",11); AddMenu(1,"Coal Mines",12);
+AddMenu(1,"Culvert",13); AddMenu(1,"Cursed Abbey",14); AddMenu(checkre(0),"Dewata Dungeon",15);
+AddMenu(1,"Einbroch Dungeon",16); AddMenu(checkre(0),"Flame Basin",17); AddMenu(1,"Gefenia",18);
+AddMenu(1,"Geffen Dungeon",19); AddMenu(1,"Glast Heim",20); AddMenu(1,"Hidden Dungeon",21);
+AddMenu(1,"Ice Dungeon",22); AddMenu(checkre(0),"Illusion Dungeon",23); AddMenu(checkre(0),"Issgard Dungeon",24);
+AddMenu(1,"Juperos",25); AddMenu(1,"Kiel Dungeon",26); AddMenu(1,"Kunlun Dungeon",27);
+AddMenu(checkre(0),"Lasagna Dungeon",28); AddMenu(1,"Luoyang Dungeon",29); AddMenu(1,"Magma Dungeon",30);
+AddMenu(checkre(0),"Malangdo Dungeon",31); AddMenu(1,"Moscovia Dungeon",32); AddMenu(1,"Nidhogg's Dungeon",33);
+AddMenu(checkre(0),"Niflheim Dungeon",34); AddMenu(1,"Odin Temple",35); AddMenu(1,"Orc Dungeon",36);
+AddMenu(checkre(0),"Oz Labyrinth Dungeon",37); AddMenu(1,"Payon Dungeon",38); AddMenu(checkre(0),"Prontera Underground",39);
+AddMenu(1,"Pyramids",40); AddMenu(1,"Rachel Sanctuary",41); AddMenu(checkre(0),"Rock Ridge Dungeon",42);
+AddMenu(checkre(0),"Rudus Dungeon",43); AddMenu(checkre(0),"Scaraba Hole",44); AddMenu(1,"Sphinx",45);
+AddMenu(1,"Sunken Ship",46); AddMenu(1,"Thanatos Tower",47); AddMenu(1,"Thor Volcano",48);
+AddMenu(1,"Toy Factory",49); AddMenu(1,"Turtle Dungeon",50); AddMenu(1,"Umbala Dungeon",51);
+AddMenu(checkre(0),"Varmundt's Dungeon",52); AddMenu(checkre(0),"Verus Area",53);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto D1; case 2: goto D2; case 3: goto D3; case 4: goto D4; case 5: goto D5; case 6: goto D6;
+case 7: goto D7; case 8: goto D8; case 9: goto D9; case 10: goto D10; case 11: goto D11; case 12: goto D12;
+case 13: goto D13; case 14: goto D14; case 15: goto D15; case 16: goto D16; case 17: goto D17; case 18: goto D18;
+case 19: goto D19; case 20: goto D20; case 21: goto D21; case 22: goto D22; case 23: goto D23; case 24: goto D24;
+case 25: goto D25; case 26: goto D26; case 27: goto D27; case 28: goto D28; case 29: goto D29; case 30: goto D30;
+case 31: goto D31; case 32: goto D32; case 33: goto D33; case 34: goto D34; case 35: goto D35; case 36: goto D36;
+case 37: goto D37; case 38: goto D38; case 39: goto D39; case 40: goto D40; case 41: goto D41; case 42: goto D42;
+case 43: goto D43; case 44: goto D44; case 45: goto D45; case 46: goto D46; case 47: goto D47; case 48: goto D48;
+case 49: goto D49; case 50: goto D50; case 51: goto D51; case 52: goto D52; case 53: goto D53;
+}
 
 D1: Restrict("RE");
 	setarray @c[2],253,244,145,278;
@@ -496,9 +576,15 @@ D53: Restrict("RE");
 // --------------------------------------------------
 	Castles:
 // --------------------------------------------------
-menu	"[FE] Aldebaran Castles",C1, "[FE] Geffen Castles",C2, "[FE] Payon Castles",C3,
-    	"[FE] Prontera Castles",C4, "[SE] Arunafeltz Castles",C5, "[SE] Schwarzwald Castles",C6,
-		"[TE] Aldebaran Castles",C7, "[TE] Prontera Castles",C8;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(1,"[FE] Aldebaran Castles",1); AddMenu(1,"[FE] Geffen Castles",2); AddMenu(1,"[FE] Payon Castles",3);
+AddMenu(1,"[FE] Prontera Castles",4); AddMenu(1,"[SE] Arunafeltz Castles",5); AddMenu(1,"[SE] Schwarzwald Castles",6);
+AddMenu(checkre(0),"[TE] Aldebaran Castles",7); AddMenu(checkre(0),"[TE] Prontera Castles",8);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto C1; case 2: goto C2; case 3: goto C3; case 4: goto C4;
+case 5: goto C5; case 6: goto C6; case 7: goto C7; case 8: goto C8;
+}
 
 C1: setarray @c[2],48,83,95,249,142,85,239,242,264,90;
 	Disp("Neuschwanstein:Hohenschwangau:Nuenberg:Wuerzburg:Rothenburg");
@@ -530,43 +616,65 @@ C8: Restrict("RE");
 // --------------------------------------------------
 	Guild_Dungeons:
 // --------------------------------------------------
-menu	"Baldur",G1, "Luina",G2, "Valkyrie",G3, "Britoniah",G4,
-    	"Arunafeltz",G5, "Schwarzwald",G6, "Kafragarten",G7,
-		"Gloria",G8;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(1,"Baldur",1); AddMenu(1,"Luina",2); AddMenu(1,"Valkyrie",3); AddMenu(1,"Britoniah",4);
+AddMenu(1,"Arunafeltz",5); AddMenu(1,"Schwarzwald",6); AddMenu(checkre(0),"Kafragarten",7);
+AddMenu(checkre(0),"Gloria",8);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto G1; case 2: goto G2; case 3: goto G3; case 4: goto G4;
+case 5: goto G5; case 6: goto G6; case 7: goto G7; case 8: goto G8;
+}
 
 G1: Restrict("RE",2,3);
+	GuildFee();
 	setarray @c[2],119,93,119,93,120,130;
 	Disp("Baldur F1:Baldur F2:Hall of Abyss");
 	Pick("","gld_dun01","gld_dun01_2","gld2_pay");
 G2: Restrict("RE",2,3);
+	GuildFee();
 	setarray @c[2],39,161,39,161,147,155;
 	Disp("Luina F1:Luina F2:Hall of Abyss");
 	Pick("","gld_dun02","gld_dun02_2","gld2_ald");
 G3: Restrict("RE",2,3);
+	GuildFee();
 	setarray @c[2],50,44,50,44,140,132;
 	Disp("Valkyrie F1:Valkyrie F2:Hall of Abyss");
 	Pick("","gld_dun03","gld_dun03_2","gld2_prt");
 G4: Restrict("RE",2,3);
+	GuildFee();
 	setarray @c[2],116,45,116,45,152,118;
 	Disp("Britoniah F1:Britoniah F2:Hall of Abyss");
 	Pick("","gld_dun04","gld_dun04_2","gld2_gef");
-G5: Go("arug_dun01",199,195);
-G6: Go("schg_dun01",200,124);
+G5: GuildFee();
+	Go("arug_dun01",199,195);
+G6: GuildFee();
+	Go("schg_dun01",200,124);
 G7: Restrict("RE");
+	GuildFee();
 	Go("teg_dun01",42,36);
 G8: Restrict("RE");
+	GuildFee();
 	Go("teg_dun02",26,160);
 
 // --------------------------------------------------
 	Instances:
 // --------------------------------------------------
-menu	"Bakonawa Lake",I1, "Bangungot Hospital 2F",I2, "Buwaya Cave",I3,
-		"Devil Tower",I4, "Eclage Interior",I5, "Endless Tower",I6,
-		"Faceworms Nest",I7, "Geffen Magic Tournament",I8, "Ghost Palace",I9,
-		"Hazy Forest",I10, "Horror Toy Factory",I11, "Malangdo Culvert",I12,
-		"Nidhoggur's Nest",I13, "Octopus Cave",I14, "Old Glast Heim",I15,
-		"Orc's Memory",I16, "Sarah and Fenrir",I17, "Sara Memory",I18,
-		"Sealed Shrine",I19, "Wolfchev's Laboratory",I20;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(checkre(0),"Bakonawa Lake",1); AddMenu(checkre(0),"Bangungot Hospital 2F",2); AddMenu(checkre(0),"Buwaya Cave",3);
+AddMenu(checkre(0),"Devil Tower",4); AddMenu(checkre(0),"Eclage Interior",5); AddMenu(1,"Endless Tower",6);
+AddMenu(checkre(0),"Faceworms Nest",7); AddMenu(checkre(0),"Geffen Magic Tournament",8); AddMenu(checkre(0),"Ghost Palace",9);
+AddMenu(checkre(0),"Hazy Forest",10); AddMenu(checkre(0),"Horror Toy Factory",11); AddMenu(checkre(0),"Malangdo Culvert",12);
+AddMenu(1,"Nidhoggur's Nest",13); AddMenu(checkre(0),"Octopus Cave",14); AddMenu(checkre(0),"Old Glast Heim",15);
+AddMenu(1,"Orc's Memory",16); AddMenu(checkre(0),"Sarah and Fenrir",17); AddMenu(checkre(0),"Sara Memory",18);
+AddMenu(1,"Sealed Shrine",19); AddMenu(checkre(0),"Wolfchev's Laboratory",20);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto I1; case 2: goto I2; case 3: goto I3; case 4: goto I4; case 5: goto I5;
+case 6: goto I6; case 7: goto I7; case 8: goto I8; case 9: goto I9; case 10: goto I10;
+case 11: goto I11; case 12: goto I12; case 13: goto I13; case 14: goto I14; case 15: goto I15;
+case 16: goto I16; case 17: goto I17; case 18: goto I18; case 19: goto I19; case 20: goto I20;
+}
 
 I1: Restrict("RE");
 	Go("ma_scene01",172,175);
@@ -608,9 +716,15 @@ I20: Restrict("RE");
 // --------------------------------------------------
 	Special:
 // --------------------------------------------------
-menu	"Auction Hall",S1, "Battlegrounds",S2, "Casino",S3, "Dimensional Rift",S4,
-		"Eden Group Headquarters",S5, "Kunlun Arena",S6, "Izlude Arena",S7, 
-		"Monster Race Arena",S8, "Para Market",S9, "Turbo Track",S10;
+deletearray @menu_pick[0],getarraysize(@menu_pick);
+set @menu$,"";
+AddMenu(1,"Auction Hall",1); AddMenu(1,"Battlegrounds",2); AddMenu(1,"Casino",3); AddMenu(checkre(0),"Dimensional Rift",4);
+AddMenu(checkre(0),"Eden Group Headquarters",5); AddMenu(1,"Kunlun Arena",6); AddMenu(1,"Izlude Arena",7);
+AddMenu(1,"Monster Race Arena",8); AddMenu(checkre(0),"Para Market",9); AddMenu(1,"Turbo Track",10);
+switch (@menu_pick[select(@menu$)-1]) {
+case 1: goto S1; case 2: goto S2; case 3: goto S3; case 4: goto S4; case 5: goto S5;
+case 6: goto S6; case 7: goto S7; case 8: goto S8; case 9: goto S9; case 10: goto S10;
+}
 
 S1: Go("auction_01",22,68);
 S2: Go("bat_room",154,150);

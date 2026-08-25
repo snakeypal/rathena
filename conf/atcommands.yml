@@ -69,6 +69,10 @@ Body:
     Help: |
       Params: <amount>
       Raises AGI by given amount.
+  - Command: announce
+    Help: |
+      Params: <on|off>
+      Toggles custom global reward, card drop, and MVP kill announcements for your account.
   - Command: agitend
     Help: |
       End War of Emperium
